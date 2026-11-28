@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- STAGING ONLY: remove this line for public launch (3 Dec 2026) -->
+<meta name="robots" content="noindex, nofollow">
 <title>AFJ Cardiff — 'Movement as Memory' · Sat 5 Dec, Wales Millennium Centre</title>
 <meta name="description" content="In celebration of its 5th Anniversary, AFJ Cardiff presents the exclusive premiere of 'Movement as Memory' — an original documentary on Afro dance beyond the trends, plus panel talk, food & drinks, live performances, and fashion show at Dance House | Tŷ Dawns, Wales Millennium Centre.">
 <meta property="og:title" content="AFJ Cardiff — 'Movement as Memory' · 5th Anniversary Premiere">
 <meta property="og:description" content="Saturday 5 December, 17:30–20:30 (Doors 16:45) at Dance House | Tŷ Dawns, Wales Millennium Centre, Cardiff. Early Bird £15, General Admission £20.">
 <meta name="theme-color" content="#080808">
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" type="image/png" href="/assets/aistudio/image_ac566be1.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./assets/aistudio/image_ac566be1.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AFJ Cardiff">
@@ -5235,7 +5237,7 @@ const APP = (() => {
         </div>
         <div class="grid poster-showcase-grid">
           <figure class="poster-official-col">
-            <img class="poster-official-img" src="./assets/aistudio/image_5dce2ae2.png" alt="AFJ Cardiff 5th Anniversary presents Movement as Memory documentary premiere poster with Eventbrite QR code">
+            <img class="poster-official-img" src="./assets/aistudio/image_5dce2ae2_hires.jpg" alt="AFJ Cardiff 5th Anniversary presents Movement as Memory documentary premiere poster with Eventbrite QR code">
             <figcaption class="poster-caption t-micro">(Official 5th Anniversary poster · Scan the QR code for Eventbrite Organiser: AFJ Cardiff · Sat 5 Dec · Doors 16:45.)</figcaption>
           </figure>
           <figure class="poster-wall-col">
@@ -7525,7 +7527,7 @@ const APP = (() => {
               <span>+</span>
             </summary>
             <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
-              <p class="t-micro">Connected CMS data source: <code>/data/cms-config.json</code> · Organiser portal: <a class="u-anim fw-600" href="/admin/" target="_blank" rel="noopener">/admin/ (Netlify CMS)</a></p>
+              <p class="t-micro">Connected CMS data source: <code>./data/cms-config.json</code> · Organiser portal: <a class="u-anim fw-600" href="./admin/" target="_blank" rel="noopener">/admin/ (Netlify CMS)</a></p>
               <label for="qr-api-url-input" class="t-micro">Optional verification API endpoint (POST { code, raw, event }):</label>
               <div class="qr-manual-row">
                 <input id="qr-api-url-input" class="text-input t-small" type="url" placeholder="e.g. /.netlify/functions/verify-ticket" value="${esc(state.scannerApiUrl || DATA.cms.verifyEndpoint || "")}">
@@ -9327,7 +9329,7 @@ const APP = (() => {
     // Register PWA service worker.
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   }

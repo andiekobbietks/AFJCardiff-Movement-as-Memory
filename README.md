@@ -14,6 +14,14 @@
 
 A single-page, zero-backend event site plus an on-the-door **QR ticket scanner** and a **Sveltia CMS** (Decap-compatible) for editing event, programme, speakers, tickets and scanner data. It is a Vite MPA (multi-page app) built from the Google AI Studio template, shipped as one self-contained `index.html` (all CSS and JS inlined) with a Vite dev server and a static build output.
 
+## Hosting
+
+- **Staging (link-only):** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/
+- Every push to `main` builds `dist/` and deploys it through `.github/workflows/deploy-pages.yml`. GitHub Pages source is set to **GitHub Actions**, not `/docs`.
+- The staging page carries `<meta name="robots" content="noindex, nofollow">` in `index.html`. It keeps the page out of Google, but anyone with the URL can still open it — share only in the private team chat.
+- **Public launch (3 Dec 2026):** delete the `STAGING ONLY` comment and the `noindex` meta tag from `index.html`, then push to `main`.
+- Netlify is not used: production deploys there are paused on operational credits.
+
 ## Features
 
 - **8-section landing page** — hero particle canvas, about, in-numbers countdown, four programme pillars, three-act programme, evening highlights, official poster wall, ticket capacity grid.

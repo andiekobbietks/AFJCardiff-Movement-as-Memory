@@ -1,12 +1,13 @@
 // Service worker for AFJ Cardiff PWA — basic offline cache.
-const CACHE_NAME = 'afj-cardiff-v1';
+const CACHE_NAME = 'afj-cardiff-v2';
 const PRECACHE = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/assets/aistudio/image_5dce2ae2.png',
-  '/assets/aistudio/image_ac566be1.png',
-  '/data/cms-config.json'
+  './',
+  './index.html',
+  './manifest.json',
+  './assets/aistudio/image_5dce2ae2.png',
+  './assets/aistudio/image_5dce2ae2_hires.jpg',
+  './assets/aistudio/image_ac566be1.png',
+  './data/cms-config.json'
 ];
 
 self.addEventListener('install', (event) => {
