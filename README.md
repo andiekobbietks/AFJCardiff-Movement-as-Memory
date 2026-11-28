@@ -14,6 +14,8 @@
 
 A single-page, zero-backend event site plus an on-the-door **QR ticket scanner** and a **Sveltia CMS** (Decap-compatible) for editing event, programme, speakers, tickets and scanner data. It is a Vite MPA (multi-page app) built from the Google AI Studio template, shipped as one self-contained `index.html` (all CSS and JS inlined) with a Vite dev server and a static build output.
 
+Architecture decisions and the practices they replace are recorded in [`docs/adr/`](docs/adr/).
+
 ## Hosting
 
 - **Staging (link-only):** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/
