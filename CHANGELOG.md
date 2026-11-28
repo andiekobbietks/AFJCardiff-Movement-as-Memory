@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 — 2026-11-28
+
+- Replaced the audio track in all 23 gallery WebMs. The old mux kept each source video's short audio and cut narration early; the worst clip lost 9.28 s.
+- Video streams were copied unchanged. Gallery markup, filenames and screenshot voice-overs were not touched.
+- Verified 23/23 clips: audio matches its MP3 within 0.02 s, video/audio gap 0.00–0.01 s, vp8+opus retained.
+- Added [`docs/NARRATION-REFERENCE.md`](docs/NARRATION-REFERENCE.md) with the root cause, rebuild recipe, SDK voice probe, measured loudness and the source narration for all 32 clips.
+
 ## v0.1.9 — 2026-11-28
 
 - Render the footer only when it approaches the viewport, removing its layout work from startup (ADR 0009).

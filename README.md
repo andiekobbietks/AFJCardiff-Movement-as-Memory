@@ -745,6 +745,7 @@ A playable gallery of all 23 interaction videos (with TTS narration) and 9 scree
 
 - **Live:** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/gallery.html — root URL redirects to the built file at `/docs/gallery.html`
 - **Source:** `docs/gallery.html`; root redirect from `public/gallery.html`
+- **Narration:** [`docs/NARRATION-REFERENCE.md`](docs/NARRATION-REFERENCE.md) records the source text and purpose of all 32 clips, plus the audio fix applied in v0.2.0.
 - Uses Plyr via CDN for audio/video playback. Works locally (open the file) or on GitHub Pages.
 
 No license file present in the repository; all rights reserved by AFJ Cardiff unless stated otherwise. Contact `afjcardiff@gmail.com` for press, partnerships, or accessibility requests.
