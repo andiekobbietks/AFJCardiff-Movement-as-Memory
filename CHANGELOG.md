@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.6 — 2026-11-28
+
+- Self-hosted and preloaded Inter Tight woff2 subsets, removing the render-blocking Google Fonts stylesheet.
+- Inlined the CMS config snapshot in `index.html` and kept a live-file fallback; the fetch no longer blocks first paint.
+- Removed the hero reveal animation and split below-the-fold canvas/poster/stats work into separate tasks.
+- Added intrinsic dimensions to the poster and crest images, eliminating CLS.
+- Lighthouse performance reached a stable 100 across four full production runs; accessibility, best practices and agentic browsing also 100. SEO remains 66 because staging `noindex` is intentional.
+
 ## v0.1.5 — 2026-11-28
 
 - Replaced the mixed-source Lighthouse table with one full four-category CLI run on the production build: 87 performance, 100 accessibility, 100 best practices, 66 SEO, 95 agentic browsing.

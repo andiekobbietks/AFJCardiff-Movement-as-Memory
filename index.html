@@ -15,10 +15,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AFJ Cardiff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="./assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/inter-tight-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-tight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-tight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 :root {
   /* Tier 1: Pixel-sampled event banner color ramp (image_5dce2ae2.png) + AFJ logo accents */
   --ramp-ink-950: #080808;
@@ -1161,8 +1176,9 @@ html:not(.motion-on) .btn-primary:not([aria-disabled="true"]):hover::before {
 
 .about-crest-img {
   display: block;
-  width: 100%;
-  height: auto;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
   border: 2px solid var(--ink);
   background-color: var(--ink);
 }
@@ -3112,6 +3128,7 @@ dialog.raster-dialog.qr-dialog {
   import jsQR from "jsqr";
   window.AFJ_JSQR = jsQR;
 </script>
+<script id="cms-config-inline" type="application/json">{"event":{"name":"AFJ CARDIFF","subtitle":"Movement as Memory — 5th Anniversary Premiere","date":"2026-12-05","doors":"16:45","venue":"Dance House | Tŷ Dawns | Wales Millennium Centre, Pierhead St"},"tickets":[{"id":"early-bird","name":"Early Bird","price":15,"allocation":80,"sold":64,"left":16,"includes":"Early release ticket · Documentary premiere, panel talk, live performances, fashion show & food reception","color":"#F7F40F"},{"id":"general","name":"General Admission","price":20,"allocation":140,"sold":98,"left":42,"includes":"Standard entry · Doors 16:45, full programme 17:30–20:30 at Dance House | Tŷ Dawns","color":"#BE110E"}],"scanner":{"verifyEndpoint":"","eventbriteOrg":"AFJ Cardiff","acceptedPrefixes":["AFJ-","EB-","EVT-","WMC-"],"passes":[{"code":"AFJ-EB-2026-001","holder":"Amara Okafor","tier":"Early Bird","status":"valid"},{"code":"AFJ-GA-2026-002","holder":"Tunde Adeyemi","tier":"General Admission","status":"valid"},{"code":"AFJ-VIP-2026-003","holder":"Nadia Mensah","tier":"Collective Guest","status":"valid"},{"code":"AFJ-USED-2026-004","holder":"Kwame Boateng","tier":"Early Bird","status":"checked_in"}]},"sessions":[{"id":"s01","day":"d1","start":"16:45","end":"17:30","room":"foyer","type":"Social","track":"fashion","speakers":["afj-cardiff","fashion-food"],"title":"Doors Open · Food, Drinks & Arrivals","abstract":"Doors open at 16:45 inside Wales Millennium Centre's Dance House | Tŷ Dawns. Check in with your Eventbrite QR ticket, enjoy food & drinks, explore the 5th Anniversary visual wall, and settle in before the screening."},{"id":"s02","day":"d1","start":"17:30","end":"17:45","room":"hall-a","type":"Opening","track":"live","speakers":["afj-cardiff"],"title":"5th Anniversary Welcome: Impact Through Dance & Culture","abstract":"AFJ Cardiff opens the evening, reflecting on five years of community classes, showcases, and cultural work in Cardiff leading up to the documentary project."},{"id":"s03","day":"d1","start":"17:45","end":"18:30","room":"hall-a","type":"Premiere","track":"film","speakers":["movement-film","afj-cardiff"],"title":"'Movement as Memory' — Exclusive Documentary Premiere","abstract":"First public screening of AFJ Cardiff's original documentary on Afro dance beyond the trends—tracing roots, history, and cultural transmission across generations and communities."},{"id":"s04","day":"d2","start":"18:30","end":"19:05","room":"hall-a","type":"Panel","track":"panel","speakers":["panel-voices","afj-cardiff"],"title":"Panel Talk: Afro Dance Beyond the Trends","abstract":"A live conversation unpacking the film's central questions: how movement carries memory, why lineage and naming matter in viral dance culture, and what it takes to pass traditions forward."},{"id":"s05","day":"d2","start":"19:05","end":"19:30","room":"foyer","type":"Social","track":"fashion","speakers":["fashion-food"],"title":"Intermission · Food, Drinks & Community Exchange","abstract":"Step back into the foyer for refreshments, food & drinks, and conversation with fellow guests, dancers, filmmakers, and community partners."},{"id":"s06","day":"d3","start":"19:30","end":"20:00","room":"hall-a","type":"Performance","track":"live","speakers":["live-showcase","afj-cardiff"],"title":"Live Performances · 5th Anniversary Showcase","abstract":"Live Afro dance performances bringing the documentary's themes to life on the Dance House | Tŷ Dawns stage with rhythm, ensemble choreography, and celebration."},{"id":"s07","day":"d3","start":"20:00","end":"20:20","room":"hall-a","type":"Fashion","track":"fashion","speakers":["fashion-food"],"title":"Fashion Show · Heritage & Contemporary Silhouette","abstract":"A curated fashion show celebrating African and diaspora design, bold textile craft, and cultural expression on the runway."},{"id":"s08","day":"d3","start":"20:20","end":"20:30","room":"hall-a","type":"Closing","track":"live","speakers":["afj-cardiff","live-showcase"],"title":"Closing Circle & 5th Anniversary Finale","abstract":"Final reflections, acknowledgements to community partners, and an open celebratory close at 20:30."}],"speakers":[{"id":"afj-cardiff","name":"AFJ Cardiff","role":"5th Anniversary Host","org":"Impact Through Dance and Culture","city":"Cardiff","track":"live","bio":"Celebrating five years in Cardiff, AFJ Cardiff builds community through Afro dance workshops, storytelling, cultural exchange, and youth empowerment across Wales. 'Movement as Memory' marks a milestone archive of the movement and the people carrying it forward."},{"id":"movement-film","name":"'Movement as Memory'","role":"Original Documentary","org":"Exclusive Premiere Screening","city":"Dance House","track":"film","bio":"An original documentary on Afro dance beyond the trends: examining roots, history, and cultural transmission across generations, studios, and diaspora communities. Premiering exclusively for AFJ Cardiff's 5th Anniversary."},{"id":"panel-voices","name":"Panel Talk","role":"Roots, History & Transmission","org":"Community & Cultural Voices","city":"Wales Millennium Centre","track":"panel","bio":"Following the screening, a live panel talk unpacks the origins behind trending choreography, the responsibility of credit and lineage, and how Afro dance preserves living memory in Cardiff and beyond."},{"id":"live-showcase","name":"Live Performances","role":"Afro Dance & Rhythm","org":"Tŷ Dawns Stage","city":"Cardiff","track":"live","bio":"High-energy live performances celebrating the breadth of Afro dance styles—connecting traditional rhythms, contemporary choreography, and the Cardiff dance community on the Dance House stage."},{"id":"fashion-food","name":"Fashion & Hospitality","role":"Fashion Show · Food & Drinks","org":"Runway & Foyer Social","city":"Cardiff Bay","track":"fashion","bio":"An anniversary evening bringing textile heritage, bold contemporary runway silhouettes, and warm food & drinks together—turning the Dance House foyer and stage into a shared space of celebration."}],"faq":[{"q":"How do I book official tickets?","a":"Tickets are hosted via Eventbrite (Organiser: AFJ Cardiff). Scan the QR code in the official poster section on this site, or use the interactive planner on this page to preview ticket tiers and reach the Eventbrite organiser listing."},{"q":"What are the door and programme times?","a":"Doors open at 16:45 on Saturday 5th December. The main programme runs from 17:30 to 20:30 at Dance House | Tŷ Dawns, Wales Millennium Centre."},{"q":"What does a ticket include?","a":"Both Early Bird (£15) and General Admission (£20) cover the exclusive premiere of 'Movement as Memory', the live panel talk, live performances, fashion show, and access to food & drinks."},{"q":"Where is the venue located?","a":"Dance House | Tŷ Dawns is inside the Wales Millennium Centre, Pierhead St, Cardiff CF10 4PH (Cardiff Bay), easily reached via Cardiff Bay rail station or Cardiff Central."},{"q":"Is the venue accessible?","a":"Yes. Wales Millennium Centre and Dance House | Tŷ Dawns offer step-free access, lifts to all levels, accessible seating, and a hearing loop."},{"q":"Who do I contact for enquiries or group bookings?","a":"Email afjcardiff@gmail.com for press, community partnerships, accessibility requests, or general enquiries."}],"copy":{"heroH1":"In celebration of its 5th Anniversary, AFJ Cardiff presents the exclusive premiere of 'Movement as Memory', an original documentary on Afro dance beyond the trends, Saturday 5 December from 17:30 to 20:30 at Dance House | Tŷ Dawns, Wales Millennium Centre, Cardiff.","aboutLead":"Five years of impact through dance and culture. 'Movement as Memory' is an original documentary on Afro dance beyond the trends: roots, history, and cultural transmission.","aboutP1":"Created in celebration of AFJ Cardiff's 5th Anniversary, the evening gathers dancers, storytellers, and community in the heart of Cardiff Bay for a premiere screening followed by an open panel talk on lineage and lived history.","aboutP2":"From 16:45 doors at Dance House | Tŷ Dawns inside Wales Millennium Centre, enjoy food & drinks, live dance performances, and a fashion show before closing at 20:30. Early Bird tickets are £15 and General Admission £20 via Eventbrite (AFJ Cardiff).","tracksLead":"Four pillars across one evening. Screening, dialogue, live stage, and runway.","daysLead":"One evening in three chapters: 16:45 arrivals & premiere, 18:30 panel & reception, 19:30 live stage & fashion show.","speakersLead":"The collective, documentary, panel, performers, and designers shaping the 5th anniversary night.","scheduleTitle":"Saturday 5 December · 16:45–20:30.","scheduleLead":"All times GMT at Dance House | Tŷ Dawns, Wales Millennium Centre. Build your evening plan or download the .ics calendar file.","speakersTitle":"Five pillars, one community.","talksTitle":"Evening programme, 16:45 to 20:30.","venueTitle":"Dance House | Tŷ Dawns","venueLead":"Wales Millennium Centre, Pierhead St, Cardiff CF10 4PH. Doors open 16:45 for the 17:30–20:30 anniversary programme.","venueGettingThere":"Located in Cardiff Bay directly opposite Cardiff Bay train station (4 minutes from Cardiff Queen Street) and served by Baycar buses from Cardiff Central. Nearby paid parking is available at Mermaid Quay and Pierhead Street.","badgeTitle":"Make an anniversary badge","badgeLead":"Draw a 16 × 16 movement emblem in the poster palette, add your name, and download your printable keepsake SVG.","colophon":"AFJ Cardiff — Impact Through Dance and Culture. 5th Anniversary Premiere of 'Movement as Memory' at Dance House | Tŷ Dawns, Wales Millennium Centre. Enquiries: afjcardiff@gmail.com.","honesty":"Eventbrite Organiser: AFJ Cardiff. Early Bird £15 · General Admission £20 · Sat 5th December · Doors Open 16:45 · Programme 17:30–20:30.","countdownOver":"Doors are open at Dance House | Tŷ Dawns — celebrate 5 years of AFJ Cardiff."},"tracks":[{"id":"film","label":"Documentary","desc":"Exclusive premiere of 'Movement as Memory': Afro dance roots, history & cultural transmission."},{"id":"panel","label":"Panel Talk","desc":"Afro dance beyond the trends — conversation on heritage, community memory & transmission."},{"id":"live","label":"Live Performances","desc":"Five years of impact through dance and culture — live choreography and rhythm on stage."},{"id":"fashion","label":"Fashion & Food","desc":"Runway fashion show paired with food, drinks, and community gathering in the foyer."}],"days":[{"id":"d1","label":"Act 01 · Roots","shortLabel":"Act 01 · Film","fullLabel":"Saturday 5 December 2026 · Act 01: Arrivals & Screening","num":"01","theme":"Arrivals & Premiere","doors":"16:45"},{"id":"d2","label":"Act 02 · History","shortLabel":"Act 02 · Panel","fullLabel":"Saturday 5 December 2026 · Act 02: Panel & Reception","num":"02","theme":"Panel & Gathering","doors":"18:30"},{"id":"d3","label":"Act 03 · Transmission","shortLabel":"Act 03 · Stage","fullLabel":"Saturday 5 December 2026 · Act 03: Live Stage & Runway","num":"03","theme":"Stage & Runway","doors":"19:30"}],"rooms":[{"id":"hall-a","name":"Dance House | Tŷ Dawns","nickname":"Main Studio","seats":"220","level":0,"features":["step-free entrance via WMC concourse","cinema screening & live stage","hearing loop & accessible seating"]},{"id":"foyer","name":"WMC Foyer & Reception","nickname":"Food & Drinks","seats":"Standing","level":0,"features":["doors open 16:45","food & drinks service","programme & poster showcase"]},{"id":"studio-b","name":"Runway & Green Room","nickname":"Fashion & Cast","seats":"Backstage","level":0,"features":["live performers prep","fashion show staging","step-free"]},{"id":"quiet","name":"Quiet Lounge","nickname":"Rest Space","seats":"12","level":1,"features":["low sensory lighting","no loud audio","lift access"]},{"id":"cloak","name":"Eventbrite Check-In","nickname":"Box Office & Cloakroom","seats":"—","level":0,"features":["QR ticket scan from 16:45","free cloakroom"]}],"nav":[{"label":"Schedule","href":"#/schedule"},{"label":"Collective","href":"#/speakers"},{"label":"Programme","href":"#/talks"},{"label":"Venue","href":"#/venue"},{"label":"Tickets","href":"#/tickets"},{"label":"Badge","href":"#/badge"}],"homeSections":["hero","about","numbers","tracks","days","speakers-preview","poster","passes"],"features":{"showBadgeMaker":true,"showQrScanner":true,"showReminders":true,"showAgenda":true,"showCapacityGrid":true,"showPosterWall":true,"showCountdown":true}}</script>
 <script>
 "use strict";
 
@@ -4343,12 +4360,8 @@ const APP = (() => {
   }
 
   // CMS data hydration (Netlify CMS Git-backed JSON with DATA fallback)
-  async function loadCmsConfig() {
-    try {
-      const res = await fetch("./data/cms-config.json", { cache: "no-store" });
-      if (!res.ok) return;
-      const cms = await res.json();
-      if (!cms || typeof cms !== "object") return;
+  function applyCmsConfig(cms) {
+    if (!cms || typeof cms !== "object") return;
 
       if (Array.isArray(cms.tickets) && cms.tickets.length > 0) {
         DATA.tickets = cms.tickets;
@@ -4418,17 +4431,34 @@ const APP = (() => {
         DATA.features = Object.assign({}, DATA.features || {}, cms.features);
       }
 
-      const main = document.getElementById("main");
-      if (currentRouteKey === "tickets") renderTickets(main);
-      else if (currentRouteKey === "home") renderHome(main);
-      else if (currentRouteKey === "schedule") renderSchedule(main);
-      else if (currentRouteKey === "speakers") renderSpeakers(main);
-      else if (currentRouteKey === "talks") renderTalks(main);
-      else if (currentRouteKey === "venue") renderVenue(main);
-      setupObservers();
-    } catch (e) {
-      // Offline or local fallback uses built-in DATA
+  }
+
+  function loadCmsConfig() {
+    const inline = document.getElementById("cms-config-inline");
+    if (inline) {
+      try {
+        applyCmsConfig(JSON.parse(inline.textContent));
+        return;
+      } catch (e) {
+        // Fall through to the live file if the inline snapshot is invalid.
+      }
     }
+    // Editors changing cms-config.json without a rebuild get it on next load.
+    fetch("./data/cms-config.json", { cache: "default" })
+      .then(res => (res.ok ? res.json() : null))
+      .then(cms => {
+        if (!cms) return;
+        applyCmsConfig(cms);
+        const main = document.getElementById("main");
+        if (currentRouteKey === "tickets") renderTickets(main);
+        else if (currentRouteKey === "home") renderHome(main);
+        else if (currentRouteKey === "schedule") renderSchedule(main);
+        else if (currentRouteKey === "speakers") renderSpeakers(main);
+        else if (currentRouteKey === "talks") renderTalks(main);
+        else if (currentRouteKey === "venue") renderVenue(main);
+        setupObservers();
+      })
+      .catch(() => {});
   }
 
   // Agenda Reminders Engine (15-min default, customizable lead time & note, Browser Notification + In-app Banner)
@@ -5143,7 +5173,7 @@ const APP = (() => {
       <section class="hero-sec" id="hero" data-surface="ink" data-pager="Hero">
         <h1 class="visually-hidden">${esc(c.heroH1)}</h1>
         <div class="grid" style="padding-inline:0;">
-          <div class="hero-top-address t-lead reveal-text">
+          <div class="hero-top-address t-lead">
             ${c.heroAddress.map(l => `<div>${esc(l)}</div>`).join("")}
           </div>
           <div class="hero-top-date t-micro tnum">${esc(c.heroDate)}</div>
@@ -5157,7 +5187,7 @@ const APP = (() => {
         </figure>
 
         <div class="grid hero-bottom-row" style="padding-inline:0;">
-          <div class="hero-split-wrap t-lead reveal-text">
+          <div class="hero-split-wrap t-lead">
             ${c.heroSplit.map(line => {
               const onlyR = !line.left && line.right ? " only-right" : "";
               return `<div class="split-line${onlyR}"><span>${esc(line.left)}</span><span class="frag-right">${esc(line.right)}</span></div>`;
@@ -5174,7 +5204,7 @@ const APP = (() => {
         </div>
         <div class="grid about-paras">
           <div class="about-crest-wrap reveal-block">
-            <img class="about-crest-img" src="./assets/aistudio/image_ac566be1.png" alt="AFJ Cardiff — Impact Through Dance and Culture emblem">
+            <img class="about-crest-img" src="./assets/aistudio/image_ac566be1.png" width="225" height="225" alt="AFJ Cardiff — Impact Through Dance and Culture emblem">
           </div>
           <p class="about-para-1 t-body reveal-text">${esc(c.aboutP1)}</p>
           <p class="about-para-2 t-body reveal-text">${esc(c.aboutP2)}</p>
@@ -5237,7 +5267,7 @@ const APP = (() => {
         </div>
         <div class="grid poster-showcase-grid">
           <figure class="poster-official-col">
-            <img class="poster-official-img" src="./assets/aistudio/image_5dce2ae2_hires.jpg" alt="AFJ Cardiff 5th Anniversary presents Movement as Memory documentary premiere poster with Eventbrite QR code">
+            <img class="poster-official-img" src="./assets/aistudio/image_5dce2ae2_hires.jpg" width="1122" height="1402" alt="AFJ Cardiff 5th Anniversary presents Movement as Memory documentary premiere poster with Eventbrite QR code">
             <figcaption class="poster-caption t-micro">(Official 5th Anniversary poster · Scan the QR code for Eventbrite Organiser: AFJ Cardiff · Sat 5 Dec · Doors 16:45.)</figcaption>
           </figure>
           <figure class="poster-wall-col">
@@ -5269,6 +5299,8 @@ const APP = (() => {
         </div>
       </section>
     `;
+    // Wire the first paint in this task; defer everything below the fold.
+    window.setTimeout(() => {
 
     // Wire (About) scroll button and (Read the FAQ)
     main.querySelectorAll("[data-scrollto]").forEach(btn => {
@@ -5282,13 +5314,18 @@ const APP = (() => {
       window.location.hash = "#/tickets";
     });
 
-    initHeroCanvas();
-    initStatsAndCountdown();
-    initTrackPanels();
-    initDaysSection();
-    initSpeakersPreview();
-    initPosterWall();
-    buildCapacityGrid(document.getElementById("home-capacity-wrap"), {});
+    // Below-the-fold work is split across tasks so first render stays responsive.
+    window.setTimeout(() => { initHeroCanvas(); }, 0);
+    window.setTimeout(() => { initPosterWall(); }, 0);
+    window.setTimeout(() => {
+      initStatsAndCountdown();
+      initTrackPanels();
+      initDaysSection();
+      initSpeakersPreview();
+    }, 0);
+    window.setTimeout(() => {
+      buildCapacityGrid(document.getElementById("home-capacity-wrap"), {});
+    }, 0);
 
     // Apply CMS-driven layout: reorder / hide home sections + feature toggles.
     (function applyHomeLayout() {
@@ -5345,6 +5382,7 @@ const APP = (() => {
     const splitRo = new ResizeObserver(fitHeroSplitLines);
     if (splitWrap) splitRo.observe(splitWrap);
     state.routeCleanup.push(() => splitRo.disconnect());
+    }, 0);
   }
 
   // L1 Hero Particle Canvas

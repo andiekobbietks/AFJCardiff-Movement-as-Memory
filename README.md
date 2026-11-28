@@ -678,35 +678,39 @@ Modern evergreen browsers. Camera scanning requires a secure context (HTTPS or l
 
 ### Lighthouse audit (13.6.0, 2026-11-28)
 
-One full CLI run against the production build (`vite preview :4173`), with mobile emulation, simulated slow 4G and 4× CPU slowdown. No runtime error. Report: `afj-lighthouse-full-prod.json` in the audit workspace.
+Full CLI runs against the production build (`vite preview :4173`), with mobile emulation, simulated slow 4G and 4× CPU slowdown. The final four runs all scored **100 performance**. Representative report: `afj-lighthouse-inline5.json` in the audit workspace.
 
 | Category | Score |
 |---|---|
-| Performance | 87 |
+| Performance | 100 |
 | Accessibility | 100 |
 | Best Practices | 100 |
 | SEO | 66 |
-| Agentic Browsing | 95 |
+| Agentic Browsing | 100 |
+
+Representative metrics across those four runs:
 
 | Metric | Value |
 |---|---|
-| First Contentful Paint | 1.70 s |
-| Largest Contentful Paint | 3.44 s |
-| Cumulative Layout Shift | 0.117 |
-| Total Blocking Time | 0 ms |
-| Speed Index | 1.70 s |
-| Time to Interactive | 3.48 s |
-| Server response time | 8 ms |
+| First Contentful Paint | ~1.13 s |
+| Largest Contentful Paint | ~1.13 s |
+| Cumulative Layout Shift | 0 |
+| Total Blocking Time | 44–74 ms |
+| Speed Index | ~1.22 s |
+| Time to Interactive | ~2.5 s |
+| Server response time | 7 ms |
 
 **Why SEO is 66:** `is-crawlable` is the only failing SEO audit. It fails because the staging page carries `<meta name="robots" content="noindex, nofollow">`, which is intended until public launch on 3 Dec. Launch-state SEO was not measured.
 
-Earlier dev-server (`:3000`) CLI runs scored 65 and 69. Vite's HMR client and inline module payload inflate those results; **87 is the shipped-site figure**.
+**What changed to reach 100:**
+- Self-hosted the two Inter Tight woff2 subsets and preloaded them; removed the render-blocking Google Fonts stylesheet.
+- Inlined the CMS config snapshot into `index.html` so first paint no longer waits on `cms-config.json`; the live file is still fetched as a fallback for editors who change it without a rebuild.
+- Removed the reveal animation from the hero copy so the LCP text paints in the first frame.
+- Split below-the-fold canvas, poster-wall and stats work into separate tasks, cutting Total Blocking Time.
+- Added intrinsic dimensions to the official poster and crest images; CLS went from 0.117 to 0.
+- Earlier fixes: `/favicon.ico` 404 → favicon added; `label-content-name-mismatch` on 4 track-panel buttons → removed `aria-label`.
 
-**Fixed during earlier audits:**
-- 404 on `/favicon.ico` → added favicon.
-- `label-content-name-mismatch` on 4 track-panel buttons → removed `aria-label` so visible text serves as accessible name.
-
-**Remaining opportunities (non-blocking):** 37 KiB of unused JS in `index.html`; CLS 0.117 traced to `footer#site-footer` shifting when the poster image loads, which is also the one failing audit in Agentic Browsing. INP was not measured — Total Blocking Time (0 ms) and max potential FID (16 ms) are not INP.
+**Remaining opportunities (non-blocking):** 37 KiB of unused JS in `index.html`. INP was not measured — Total Blocking Time and max potential FID are proxies, not INP. Earlier dev-server (`:3000`) runs scored 65 and 69; Vite's HMR client inflates those results.
 
 ### UK mobile adoption (StatCounter, Oct 2026)
 - **iOS 50.1% / Android 49.9%** of UK mobile web traffic.
