@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.3 — 2026-11-28
+
+- Rewrote the scanner documentation as a self-contained explanation: what it is, who it is for, the four-step verdict order, a plain-language results table, and the fix needed to make it authoritative. Merged the old terse verification-flow list into it.
+
 ## v0.1.2 — 2026-11-28
 
 - README now states the scanner's intended use and five hard limits: no live Eventbrite validation, format-only pass, sample CMS passes, per-device duplicate log, no server-side state.

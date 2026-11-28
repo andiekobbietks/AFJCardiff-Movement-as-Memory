@@ -589,34 +589,42 @@ Short WebM captures of every key interaction, recorded from the dev build with a
 - Capacity 220 total; `DATA.meta.capacity` drives the grid.
 - Official checkout happens on Eventbrite (organiser: AFJ Cardiff); this site previews tiers and links out. The "How to book" dialog generates an Eventbrite hand-off message.
 
-## QR scanner verification flow
+## QR scanner: what it does and what it can't
 
-1. **External API** (if `verifyEndpoint` set) — POST `{ code, raw, event }`, accept `status`/`valid`.
-2. **Local check-in log** — duplicate scan detection from `localStorage`.
-3. **CMS pass registry** — `public/data/cms-config.json` → `scanner.passes` (status: `valid` / `checked_in` / `revoked`).
-4. **Format fallback** — accepted prefixes (`AFJ-`, `EB-`, `EVT-`, `WMC-`), Eventbrite URLs, 10–24 digit barcodes, JSON payloads.
+**Short version:** this is a door-side fallback and demo. Eventbrite (organiser: AFJ Cardiff) is the system of record for who paid and who entered; the Eventbrite Organizer app is the authoritative check-in tool on 5 Dec.
 
-Scan results record to a per-device daily summary (unique tickets, by tier) and can be exported as CSV.
+### What it is
 
-## Scanner limits and intended use
+A code checker built into the Tickets view. It reads a ticket with the phone camera (`BarcodeDetector`, or `jsQR` as fallback), from an uploaded QR image, or from a typed code. It returns one of three verdicts — valid, already checked in, invalid — and records accepted scans in that browser. It can export those records as CSV. It has no server and no Eventbrite account.
 
-**The scanner is a door-side fallback and demo, not a ticketing authority.** Eventbrite (organiser: AFJ Cardiff) is the source of truth for who paid and who entered. Use the Eventbrite Organizer app for authoritative check-in.
+### What it is for
 
-What it is for:
+- Backup at the door if the Organizer app or mobile signal is unavailable: any phone with this page open can still read a QR and keep a tally.
+- A local count by tier (Early Bird / General Admission / Collective Guest / Eventbrite Pass) for the organiser's CSV handover.
+- A demo of the entry flow for reviewers.
 
-- Front-of-house/box office on 5 Dec: scan a QR or type a code on any phone, with no Organizer app install and no staff login.
-- A local tally by ticket tier, a CSV handover to the organiser, and undo for mis-scans.
-- A working demo of the entry flow for reviewers.
+### How it decides a verdict, in order
 
-What it does **not** do as shipped (2026-11-28):
+1. **External API, only if configured.** If `scanner.verifyEndpoint` in `public/data/cms-config.json` is set, the code is POSTed there as `{ code, raw, event }` and that service's `status` is used. This is the only step that can consult an external system. The field is **empty as shipped**, so this step never runs.
+2. **Repeat scan on this device.** The code is checked against `afj5.checkins` in this browser's `localStorage`. A match returns "already checked in".
+3. **Sample pass registry.** Four codes in `cms-config.json` are checked: `AFJ-EB-2026-001`, `AFJ-GA-2026-002`, `AFJ-VIP-2026-003`, `AFJ-USED-2026-004`. They carry demo names and statuses; they are not real ticket holders.
+4. **Shape check.** If nothing matched, the code is accepted when it starts with `AFJ-`, `EB-`, `EVT-` or `WMC-`, looks like an Eventbrite URL, is a 10–24 digit barcode, or is a JSON payload. Nothing in this step asks Eventbrite whether the ticket was sold or used.
 
-1. **No live validation.** `scanner.verifyEndpoint` in `public/data/cms-config.json` is empty, so no request is sent to Eventbrite. Codes are checked locally only.
-2. **Format-only pass.** Any code starting `AFJ-`, `EB-`, `EVT-` or `WMC-`, any Eventbrite-shaped URL, a 10–24 digit barcode or a JSON payload is reported as valid by the format fallback in `index.html`. A made-up code with the right shape passes.
-3. **Sample registry.** The four passes under `scanner.passes` in `cms-config.json` are demo names, not real ticket holders.
-4. **Per-device duplicates.** Check-ins are stored in `localStorage` under `afj5.checkins`, capped at 50 records. Two phones at the door do not share state, so a guest scanned on phone A can be scanned again on phone B.
-5. **No server.** Clearing site data or switching browser removes the log. Export CSV before doing either.
+### What that means at the door
 
-To make the scanner authoritative, set `scanner.verifyEndpoint` to a backend that settles the code against Eventbrite and returns `{ status: "valid" | "checked_in" | "invalid", tier, holder }`. Until that exists, do not use this scanner as the only entry check.
+| Scan | Result you see | What it actually proves |
+|---|---|---|
+| Real, unused Eventbrite QR | Valid | The code has a recognised shape. Confirm in the Organizer app before admitting. |
+| Typed `AFJ-ANYTHING-123` | Valid | Only that it starts with `AFJ-`. No sale, payment or identity check happened. |
+| Same code twice on one phone | Already checked in | That this browser saw it before. |
+| Same code on two different phones | Valid on both | Nothing is shared between devices. |
+| Wrong shape, not in the sample registry | Invalid | Only that it failed the shape check. |
+
+Accepted scans feed a per-device daily summary (unique tickets, by tier), capped at 50 records, and can be exported as CSV. Clearing site data or switching browser removes them — export first.
+
+### How to make it authoritative
+
+Set `scanner.verifyEndpoint` to a backend that settles each code against Eventbrite and returns `{ status: "valid" | "checked_in" | "invalid", tier, holder }`. Once that endpoint exists, step 1 runs and its answer takes precedence over the local checks. Until then: **use Eventbrite Organizer as the entry authority and treat this scanner as a secondary tally.**
 
 ## Content management (Sveltia CMS, Decap-compatible)
 
