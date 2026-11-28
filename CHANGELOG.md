@@ -1,12 +1,21 @@
 # Changelog
 
+## v0.1.7 — 2026-11-28
+
+- Corrected the Lighthouse report: the 100 score was measured on local preview; deployed v0.1.6 scored 96 and 90 in two live runs.
+- Changed `font-display` from `swap` to `optional` to stop late font arrival shifting the footer (ADR 0006).
+- Added `loading="lazy"` to the below-fold crest and poster images.
+- Staggered below-fold initialisation and delayed the hero canvas animation until 1.5 s after load, removing the flaky 163 ms Total Blocking Time task.
+- Added a root `/gallery.html` redirect so the URL published in the README resolves to `/docs/gallery.html`.
+- Five consecutive local production Lighthouse runs scored 100 performance.
+
 ## v0.1.6 — 2026-11-28
 
 - Self-hosted and preloaded Inter Tight woff2 subsets, removing the render-blocking Google Fonts stylesheet.
 - Inlined the CMS config snapshot in `index.html` and kept a live-file fallback; the fetch no longer blocks first paint.
 - Removed the hero reveal animation and split below-the-fold canvas/poster/stats work into separate tasks.
 - Added intrinsic dimensions to the poster and crest images, eliminating CLS.
-- Lighthouse performance reached a stable 100 across four full production runs; accessibility, best practices and agentic browsing also 100. SEO remains 66 because staging `noindex` is intentional.
+- Local production preview scored 100 in four runs. Later live Pages runs exposed font-swap CLS and startup TBT, so this claim did not hold on the deployed host. SEO remains 66 because staging `noindex` is intentional.
 
 ## v0.1.5 — 2026-11-28
 

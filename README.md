@@ -680,7 +680,9 @@ Modern evergreen browsers. Camera scanning requires a secure context (HTTPS or l
 
 ### Lighthouse audit (13.6.0, 2026-11-28)
 
-Full CLI runs against the production build (`vite preview :4173`), with mobile emulation, simulated slow 4G and 4× CPU slowdown. The final four runs all scored **100 performance**. Representative report: `afj-lighthouse-inline5.json` in the audit workspace.
+Full CLI runs against the production build (`vite preview :4173`), with mobile emulation, simulated slow 4G and 4× CPU slowdown.
+
+**Local preview after v0.1.7:** 5 out of 5 runs scored **100 performance**. Representative report: `afj-lighthouse-stagger5.json` in the audit workspace.
 
 | Category | Score |
 |---|---|
@@ -690,26 +692,28 @@ Full CLI runs against the production build (`vite preview :4173`), with mobile e
 | SEO | 66 |
 | Agentic Browsing | 100 |
 
-Representative metrics across those four runs:
+Representative metrics across those five runs:
 
 | Metric | Value |
 |---|---|
-| First Contentful Paint | ~1.13 s |
-| Largest Contentful Paint | ~1.13 s |
+| First Contentful Paint | ~1.11 s |
+| Largest Contentful Paint | ~1.11 s |
 | Cumulative Layout Shift | 0 |
-| Total Blocking Time | 44–74 ms |
-| Speed Index | ~1.22 s |
-| Time to Interactive | ~2.5 s |
-| Server response time | 7 ms |
+| Total Blocking Time | 41–56 ms |
+| Speed Index | ~1.11 s |
+| Time to Interactive | ~2.3 s |
+
+**Correction to the earlier claim:** the 100 score was first measured on local preview only. Two full runs against the deployed v0.1.6 Pages URL scored 96 and 90. The 90 run had CLS 0.175: `cls-culprits-insight` named the footer and both self-hosted fonts, because `font-display: swap` replaced the fallback after first paint. The 96 run had TBT 159 ms and LCP 2.42 s. Until the v0.1.7 live recheck, treat 100 as a local-preview result, not a deployed-host result.
 
 **Why SEO is 66:** `is-crawlable` is the only failing SEO audit. It fails because the staging page carries `<meta name="robots" content="noindex, nofollow">`, which is intended until public launch on 3 Dec. Launch-state SEO was not measured.
 
-**What changed to reach 100:**
+**What changed to reach 100 locally:**
 - Self-hosted the two Inter Tight woff2 subsets and preloaded them; removed the render-blocking Google Fonts stylesheet.
+- Changed `font-display` from `swap` to `optional` so a late font load cannot shift the footer (ADR 0006).
 - Inlined the CMS config snapshot into `index.html` so first paint no longer waits on `cms-config.json`; the live file is still fetched as a fallback for editors who change it without a rebuild.
 - Removed the reveal animation from the hero copy so the LCP text paints in the first frame.
-- Split below-the-fold canvas, poster-wall and stats work into separate tasks, cutting Total Blocking Time.
-- Added intrinsic dimensions to the official poster and crest images; CLS went from 0.117 to 0.
+- Staggered below-the-fold canvas, poster, stats, tracks, days, speakers and capacity work, and delayed the canvas animation loop until 1.5 s after load.
+- Added intrinsic dimensions to the official poster and crest images; added `loading="lazy"` to both.
 - Earlier fixes: `/favicon.ico` 404 → favicon added; `label-content-name-mismatch` on 4 track-panel buttons → removed `aria-label`.
 
 **Remaining opportunities (non-blocking):** 37 KiB of unused JS in `index.html`. INP was not measured — Total Blocking Time and max potential FID are proxies, not INP. Earlier dev-server (`:3000`) runs scored 65 and 69; Vite's HMR client inflates those results.
@@ -738,8 +742,8 @@ Representative metrics across those four runs:
 
 A playable gallery of all 23 interaction videos (with TTS narration) and 9 screenshot explainers, powered by [Plyr](https://github.com/sampotts/plyr) (29.8k ⭐, MIT, CDN — no build step).
 
-- **Live:** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/gallery.html
-- **Source:** `docs/gallery.html`
+- **Live:** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/gallery.html — root URL redirects to the built file at `/docs/gallery.html`
+- **Source:** `docs/gallery.html`; root redirect from `public/gallery.html`
 - Uses Plyr via CDN for audio/video playback. Works locally (open the file) or on GitHub Pages.
 
 No license file present in the repository; all rights reserved by AFJ Cardiff unless stated otherwise. Contact `afjcardiff@gmail.com` for press, partnerships, or accessibility requests.

@@ -11,6 +11,7 @@ only mentioned where a decision affects it.
 | [0003](adr-0003-door-side-scanner-no-backend.md) | QR scanner is a door-side fallback, not an authority | Accepted | Treating scanner verdicts as ticket validation |
 | [0004](adr-0004-performance-budget-static-site.md) | Lighthouse 100 on the static build | Accepted | Google Fonts stylesheet and runtime CMS fetch on the critical path |
 | [0005](adr-0005-presenter-sdk-private.md) | Presenter SDK stays private, no npm publish | Accepted | Any implicit plan to publish `productTsPresenterSdk` |
+| [0006](adr-0006-font-display-optional.md) | Use `font-display: optional` for the self-hosted font | Accepted | `font-display: swap` in ADR 0004 |
 
 An ADR is not changed in place. If a decision changes, write a new numbered record
 that names the one it supersedes.
