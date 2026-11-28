@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.4 — 2026-11-28
+
+- Corrected the README Lighthouse table: production performance 87 (not 69), LCP 3.44 s (not 12.6 s), Best Practices 100 (not 96). Added the measured metric table, source column, and the CLS/unused-JS/INP notes.
+
 ## v0.1.3 — 2026-11-28
 
 - Rewrote the scanner documentation as a self-contained explanation: what it is, who it is for, the four-step verdict order, a plain-language results table, and the fix needed to make it authoritative. Merged the old terse verification-flow list into it.

@@ -676,19 +676,34 @@ Modern evergreen browsers. Camera scanning requires a secure context (HTTPS or l
 - Registered in `index.html` on load; favicon provided (`public/favicon.ico`).
 - Installable to home screen on Android Chrome and iOS Safari (iOS 16.4+).
 
-### Lighthouse audit (local dev build, 2026-11-28)
-| Category | Score |
-|---|---|
-| Performance | 69 |
-| Accessibility | 100 |
-| Best Practices | 96 |
-| SEO | 100 |
+### Lighthouse audit (13.6.0, 2026-11-28)
 
-**Fixed during this audit:**
+| Category | Score | Source |
+|---|---|---|
+| Performance | 87 | CLI, production build (`vite preview :4173`) |
+| Accessibility | 100 | In-app Lighthouse run |
+| Best Practices | 100 | In-app Lighthouse run |
+| SEO | 100 | In-app Lighthouse run |
+
+The CLI run used mobile emulation, simulated slow 4G and 4× CPU slowdown. Its metrics:
+
+| Metric | Value |
+|---|---|
+| First Contentful Paint | 1.70 s |
+| Largest Contentful Paint | 3.44 s |
+| Cumulative Layout Shift | 0.117 |
+| Total Blocking Time | 0 ms |
+| Speed Index | 1.70 s |
+| Time to Interactive | 3.48 s |
+| Server response time | 12 ms |
+
+The dev server (`:3000`) scored 65 with LCP 12.38 s. Vite's HMR client and inline module payload inflate that result, so **87 is the shipped-site figure**. The in-app run reported zero failed audits and no console warnings or errors.
+
+**Fixed during earlier audits:**
 - 404 on `/favicon.ico` → added favicon.
 - `label-content-name-mismatch` on 4 track-panel buttons → removed `aria-label` so visible text serves as accessible name.
 
-**Remaining opportunities (non-blocking):** minify CSS/JS, reduce unused JS/CSS, LCP 12.6 s (hero canvas + images on local dev server; production CDN will improve).
+**Remaining opportunities (non-blocking):** 37 KiB of unused JS in `index.html`; CLS 0.117 traced to `footer#site-footer` shifting when the poster image loads. INP was not measured — Total Blocking Time (0 ms) and max potential FID (16 ms) are not INP.
 
 ### UK mobile adoption (StatCounter, Oct 2026)
 - **iOS 50.1% / Android 49.9%** of UK mobile web traffic.
