@@ -1,0 +1,22 @@
+# AFJ Cardiff — Movement as Memory
+# PUBLIC LAUNCH robots.txt — rename this file to robots.txt on 3 December 2026.
+# Also remove the STAGING ONLY comment and <meta name="robots" content="noindex, nofollow">
+# from index.html at the same time.
+
+# Content Signals Policy (Cloudflare, CC0) — https://contentsignals.org/
+# As a condition of accessing this website, you agree to abide by the following content signals:
+# (a) If a content-signal = yes, you may collect content for the corresponding use.
+# (b) If a content-signal = no, you may not collect content for the corresponding use.
+# (c) If the website operator does not include a content signal for a corresponding use, the website operator
+#     neither grants nor restricts permission via content signal with respect to the corresponding use.
+# search: building a search index and providing search results (hyperlinks and short excerpts).
+# ai-input: inputting content into AI models for real-time answers (RAG, grounding, generative search).
+# ai-train: training or fine-tuning AI models.
+# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF RIGHTS UNDER ARTICLE 4
+# OF EU DIRECTIVE 2019/790 ON COPYRIGHT AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/sitemap.xml

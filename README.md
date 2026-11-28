@@ -19,7 +19,9 @@ A single-page, zero-backend event site plus an on-the-door **QR ticket scanner**
 - **Staging (link-only):** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/
 - Every push to `main` builds `dist/` and deploys it through `.github/workflows/deploy-pages.yml`. GitHub Pages source is set to **GitHub Actions**, not `/docs`.
 - The staging page carries `<meta name="robots" content="noindex, nofollow">` in `index.html`. It keeps the page out of Google, but anyone with the URL can still open it — share only in the private team chat.
-- **Public launch (3 Dec 2026):** delete the `STAGING ONLY` comment and the `noindex` meta tag from `index.html`, then push to `main`.
+- Crawler policy: `public/robots.txt` blocks all crawlers and sends Content Signals `search=no, ai-input=no, ai-train=no`. `public/llms.txt` is an LLM-readable summary of the event, ready for launch. Cloudflare AI Crawl Control is not used: it needs a domain proxied through Cloudflare, and this site is on `*.github.io`.
+- **Public launch (3 Dec 2026):** (1) delete the `STAGING ONLY` comment and the `noindex` meta tag from `index.html`; (2) replace `public/robots.txt` with the contents of `public/robots.public.example.txt` (`search=yes, ai-input=yes, ai-train=no`); (3) push to `main`.
+- `robots.txt` and Content Signals express preferences — they do not technically block scrapers that ignore them. Enforcing a block requires edge rules (Cloudflare AI Crawl Control / WAF) on a proxied domain.
 - Netlify is not used: production deploys there are paused on operational credits.
 
 ## Features

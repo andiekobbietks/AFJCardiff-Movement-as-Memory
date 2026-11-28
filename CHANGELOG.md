@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.1 — 2026-11-28
+
+- Added `public/robots.txt`: staging blocks all crawlers with Content Signals `search=no, ai-input=no, ai-train=no`.
+- Added `public/robots.public.example.txt`: launch-ready policy allowing search and AI input, disallowing AI training.
+- Added `public/llms.txt`: LLM-readable event summary with links to the programme, tickets, poster and gallery.
+- Added `public/sitemap.xml` with canonical URLs.
+- README now records the three-step public-launch flip.
+
 ## v0.1.0 — 2026-11-28
 
 - GitHub Pages staging deploy at `https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/`, built from `main` by `.github/workflows/deploy-pages.yml`.

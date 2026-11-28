@@ -1,0 +1,22 @@
+# AFJ Cardiff — Movement as Memory
+
+> Official event site for AFJ Cardiff's 5th Anniversary premiere of "Movement as Memory", an original documentary on Afro dance beyond the trends, with a panel talk, live dance performances, a fashion show, food and drinks.
+
+Saturday 5 December 2026. Doors 16:45; programme 17:30–20:30 GMT. Venue: Dance House | Tŷ Dawns, Wales Millennium Centre, Pierhead St, Cardiff CF10 4PH, Wales. Tickets: Early Bird £15, General Admission £20 via Eventbrite (organiser: AFJ Cardiff). Capacity 220. Funded by Arts Council Wales. Organiser contact: afjcardiff@gmail.com.
+
+## Key pages
+
+- [Event home](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/): full programme, speakers, schedule, ticket tiers, venue and FAQ.
+- [Programme schedule](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/#/schedule): day-by-day timetable of talks, the screening and performances.
+- [Tickets](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/#/tickets): ticket tiers and booking guidance.
+- [Official poster (1122 × 1402 JPEG)](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/assets/aistudio/image_5dce2ae2_hires.jpg): full-resolution event poster with the Eventbrite QR code.
+- [Gallery](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/docs/gallery.html): photos and media from AFJ Cardiff.
+
+## Machine-readable data
+
+- [CMS config](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/data/cms-config.json): event, programme, speaker and ticket content.
+- [Web app manifest](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/manifest.json): site name, theme colour and icons.
+
+## Optional
+
+- [Sitemap](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/sitemap.xml): canonical URLs for search crawlers.
