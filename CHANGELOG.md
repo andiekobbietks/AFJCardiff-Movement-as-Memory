@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.9 — 2026-11-28
+
+- Render the footer only when it approaches the viewport, removing its layout work from startup (ADR 0009).
+- Added ADR 0009 and corrected the README with all eight live v0.1.8 Lighthouse results.
+- Four of five local production runs scored 100 performance.
+
 ## v0.1.8 — 2026-11-28
 
 - Load jsQR on demand for the door-side scanner instead of on every page load (ADR 0007).

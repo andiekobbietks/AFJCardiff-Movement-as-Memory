@@ -14,6 +14,7 @@ only mentioned where a decision affects it.
 | [0006](adr-0006-font-display-optional.md) | Use `font-display: optional` for the self-hosted font | Accepted | `font-display: swap` in ADR 0004 |
 | [0007](adr-0007-lazy-jsqr.md) | Load jsQR only when the scanner needs it | Accepted | Eager jsQR import in the page head |
 | [0008](adr-0008-lazy-below-fold-initialisation.md) | Initialise below-fold sections on approach | Accepted | ADR 0004's startup-splitting decision |
+| [0009](adr-0009-defer-footer-render.md) | Render the footer on scroll approach | Accepted | ADR 0004's startup footer rendering |
 
 An ADR is not changed in place. If a decision changes, write a new numbered record
 that names the one it supersedes.

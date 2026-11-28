@@ -4196,6 +4196,49 @@ const APP = (() => {
     }, { passive: true });
   }
 
+  // The footer is far below the fold; render it only when it approaches.
+  function renderFooter() {
+    const footer = document.getElementById("site-footer");
+    const stairCells = 96;
+    let stairRects = "";
+    for (let i = 0; i < stairCells; i++) {
+      const col = TRACK_COLORS[Math.floor(i / 4) % 4];
+      stairRects += `<rect x="${i}" y="0" width="1" height="1" fill="${col}"/>`;
+    }
+    footer.innerHTML = `
+      <div class="grid">
+        <div class="col-full">
+          ${svgBitmapText(DATA.meta.name, 10, DATA.tokens.sodium, { fluid: true, className: "footer-logo-svg", ariaHidden: true })}
+        </div>
+      </div>
+      <div class="grid footer-cols">
+        <div class="footer-block">
+          <p class="t-micro footer-block-head">(Where)</p>
+          <p class="t-small">${esc(DATA.meta.venue.name)}<br>${esc(DATA.meta.venue.street)}<br>${esc(DATA.meta.venue.city)}<br>${esc(DATA.meta.venue.country)}</p>
+        </div>
+        <div class="footer-block">
+          <p class="t-micro footer-block-head">(When)</p>
+          <p class="t-small">Saturday 5 December 2026<br>Doors 16:45 · Programme 17:30–20:30 GMT</p>
+        </div>
+        <div class="footer-block">
+          <p class="t-micro footer-block-head">(Pages)</p>
+          <ul class="footer-nav-list">
+            ${DATA.nav.map(n => `<li><a class="btn-text t-small u-anim" href="${esc(n.href)}">(${esc(n.label)})</a></li>`).join("")}
+          </ul>
+        </div>
+        <div class="footer-block">
+          <p class="t-micro footer-block-head">(Colophon)</p>
+          <p class="t-small">${esc(DATA.copy.colophon)}</p>
+        </div>
+      </div>
+      <div class="grid footer-bottom">
+        <p class="footer-honesty t-small">${esc(DATA.copy.honesty)}</p>
+        <p class="footer-ver t-micro">${esc(DATA.copy.version)}</p>
+      </div>
+      <svg class="footer-staircase" viewBox="0 0 ${stairCells} 1" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${stairRects}</svg>
+    `;
+  }
+
   // Header, Footer & Menu setup
   function initChrome() {
     const logoLink = document.getElementById("header-logo-link");
@@ -4252,46 +4295,6 @@ const APP = (() => {
     menuNav.innerHTML = DATA.nav.map(n =>
       `<a class="t-h1" href="${esc(n.href)}">${esc(n.label)}</a>`
     ).join("");
-
-    const footer = document.getElementById("site-footer");
-    const stairCells = 96;
-    let stairRects = "";
-    for (let i = 0; i < stairCells; i++) {
-      const col = TRACK_COLORS[Math.floor(i / 4) % 4];
-      stairRects += `<rect x="${i}" y="0" width="1" height="1" fill="${col}"/>`;
-    }
-    footer.innerHTML = `
-      <div class="grid">
-        <div class="col-full">
-          ${svgBitmapText(DATA.meta.name, 10, DATA.tokens.sodium, { fluid: true, className: "footer-logo-svg", ariaHidden: true })}
-        </div>
-      </div>
-      <div class="grid footer-cols">
-        <div class="footer-block">
-          <p class="t-micro footer-block-head">(Where)</p>
-          <p class="t-small">${esc(DATA.meta.venue.name)}<br>${esc(DATA.meta.venue.street)}<br>${esc(DATA.meta.venue.city)}<br>${esc(DATA.meta.venue.country)}</p>
-        </div>
-        <div class="footer-block">
-          <p class="t-micro footer-block-head">(When)</p>
-          <p class="t-small">Saturday 5 December 2026<br>Doors 16:45 · Programme 17:30–20:30 GMT</p>
-        </div>
-        <div class="footer-block">
-          <p class="t-micro footer-block-head">(Pages)</p>
-          <ul class="footer-nav-list">
-            ${DATA.nav.map(n => `<li><a class="btn-text t-small u-anim" href="${esc(n.href)}">(${esc(n.label)})</a></li>`).join("")}
-          </ul>
-        </div>
-        <div class="footer-block">
-          <p class="t-micro footer-block-head">(Colophon)</p>
-          <p class="t-small">${esc(DATA.copy.colophon)}</p>
-        </div>
-      </div>
-      <div class="grid footer-bottom">
-        <p class="footer-honesty t-small">${esc(DATA.copy.honesty)}</p>
-        <p class="footer-ver t-micro">${esc(DATA.copy.version)}</p>
-      </div>
-      <svg class="footer-staircase" viewBox="0 0 ${stairCells} 1" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${stairRects}</svg>
-    `;
 
     // Motion buttons
     document.getElementById("motion-toggle-desktop").addEventListener("click", () => setMotionState(!state.motionOn));
@@ -9382,6 +9385,19 @@ const APP = (() => {
     const initial = parseRoute(window.location.hash);
     currentRouteKey = initial.key;
     mountRoute(initial, true);
+
+    const footerEl = document.getElementById("site-footer");
+    if (footerEl && !footerEl.hasChildNodes()) {
+      const renderFooterWhenNear = () => {
+        if (footerEl.getBoundingClientRect().top > window.innerHeight + 800) return;
+        renderFooter();
+        window.removeEventListener("scroll", renderFooterWhenNear);
+        window.removeEventListener("resize", renderFooterWhenNear);
+      };
+      window.addEventListener("scroll", renderFooterWhenNear, { passive: true });
+      window.addEventListener("resize", renderFooterWhenNear, { passive: true });
+      renderFooterWhenNear();
+    }
 
     window.addEventListener("hashchange", () => {
       const next = parseRoute(window.location.hash);
