@@ -680,9 +680,9 @@ Modern evergreen browsers. Camera scanning requires a secure context (HTTPS or l
 
 ### Lighthouse audit (13.6.0, 2026-11-28)
 
-Full CLI runs against the production build (`vite preview :4173`), with mobile emulation, simulated slow 4G and 4× CPU slowdown.
+Full CLI runs with mobile emulation, simulated slow 4G and 4× CPU slowdown. Lighthouse 13.6.0.
 
-**Local preview after v0.1.7:** 5 out of 5 runs scored **100 performance**. Representative report: `afj-lighthouse-stagger5.json` in the audit workspace.
+**Final local preview:** 4 of 5 runs scored **100 performance**; the fifth scored 98 (TBT 171 ms). Representative report: `afj-lighthouse-marklazy1.json` in the audit workspace.
 
 | Category | Score |
 |---|---|
@@ -692,18 +692,18 @@ Full CLI runs against the production build (`vite preview :4173`), with mobile e
 | SEO | 66 |
 | Agentic Browsing | 100 |
 
-Representative metrics across those five runs:
+Representative metrics:
 
 | Metric | Value |
 |---|---|
 | First Contentful Paint | ~1.11 s |
 | Largest Contentful Paint | ~1.11 s |
 | Cumulative Layout Shift | 0 |
-| Total Blocking Time | 41–56 ms |
+| Total Blocking Time | 67–85 ms on the 100 runs |
 | Speed Index | ~1.11 s |
-| Time to Interactive | ~2.3 s |
+| Time to Interactive | ~1.47 s |
 
-**Correction to the earlier claim:** the 100 score was first measured on local preview only. Two full runs against the deployed v0.1.6 Pages URL scored 96 and 90. The 90 run had CLS 0.175: `cls-culprits-insight` named the footer and both self-hosted fonts, because `font-display: swap` replaced the fallback after first paint. The 96 run had TBT 159 ms and LCP 2.42 s. Until the v0.1.7 live recheck, treat 100 as a local-preview result, not a deployed-host result.
+**Deployed-host results, not 100 on every run:** v0.1.6 scored 96 and 90. The 90 run had CLS 0.175: `cls-culprits-insight` named the footer and both self-hosted fonts, because `font-display: swap` replaced the fallback after first paint. The 96 run had TBT 159 ms and LCP 2.42 s. After the v0.1.7 fixes, three live runs scored 95, 100 and 98: LCP 2.35 s / 1.25 s / 2.20 s, TBT 189 / 74 / 37 ms, CLS 0 / 0 / 0.058. GitHub Pages TTFB ranged from 150 ms to 655 ms; local preview was 8–12 ms. The 100 is reachable on the deployed URL but is not yet repeatable on demand.
 
 **Why SEO is 66:** `is-crawlable` is the only failing SEO audit. It fails because the staging page carries `<meta name="robots" content="noindex, nofollow">`, which is intended until public launch on 3 Dec. Launch-state SEO was not measured.
 
@@ -712,7 +712,8 @@ Representative metrics across those five runs:
 - Changed `font-display` from `swap` to `optional` so a late font load cannot shift the footer (ADR 0006).
 - Inlined the CMS config snapshot into `index.html` so first paint no longer waits on `cms-config.json`; the live file is still fetched as a fallback for editors who change it without a rebuild.
 - Removed the reveal animation from the hero copy so the LCP text paints in the first frame.
-- Staggered below-the-fold canvas, poster, stats, tracks, days, speakers and capacity work, and delayed the canvas animation loop until 1.5 s after load.
+- Initialise below-fold sections only as they approach the viewport, delay the canvas animation loop until 1.5 s after load, and keep the adinkra divider in its configured position after CMS reordering.
+- Loaded jsQR on demand for the scanner instead of on every page load (ADR 0007).
 - Added intrinsic dimensions to the official poster and crest images; added `loading="lazy"` to both.
 - Earlier fixes: `/favicon.ico` 404 → favicon added; `label-content-name-mismatch` on 4 track-panel buttons → removed `aria-label`.
 

@@ -12,6 +12,8 @@ only mentioned where a decision affects it.
 | [0004](adr-0004-performance-budget-static-site.md) | Lighthouse 100 on the static build | Accepted | Google Fonts stylesheet and runtime CMS fetch on the critical path |
 | [0005](adr-0005-presenter-sdk-private.md) | Presenter SDK stays private, no npm publish | Accepted | Any implicit plan to publish `productTsPresenterSdk` |
 | [0006](adr-0006-font-display-optional.md) | Use `font-display: optional` for the self-hosted font | Accepted | `font-display: swap` in ADR 0004 |
+| [0007](adr-0007-lazy-jsqr.md) | Load jsQR only when the scanner needs it | Accepted | Eager jsQR import in the page head |
+| [0008](adr-0008-lazy-below-fold-initialisation.md) | Initialise below-fold sections on approach | Accepted | ADR 0004's startup-splitting decision |
 
 An ADR is not changed in place. If a decision changes, write a new numbered record
 that names the one it supersedes.

@@ -1,11 +1,20 @@
 # Changelog
 
+## v0.1.8 — 2026-11-28
+
+- Load jsQR on demand for the door-side scanner instead of on every page load (ADR 0007).
+- Initialise below-fold home sections only when an `IntersectionObserver` brings them within 400 px of the viewport (ADR 0008).
+- Keep the adinkra divider before the passes section after CMS-driven reordering.
+- Corrected the Lighthouse record: deployed v0.1.7 scored 95, 100 and 98 in three live runs; local preview is not a substitute for the Pages host.
+- Added ADR 0007 and ADR 0008; ADR 0004 now points forward to ADR 0008 instead of being edited with later decisions.
+- Four of five final local production runs scored 100 performance.
+
 ## v0.1.7 — 2026-11-28
 
 - Corrected the Lighthouse report: the 100 score was measured on local preview; deployed v0.1.6 scored 96 and 90 in two live runs.
 - Changed `font-display` from `swap` to `optional` to stop late font arrival shifting the footer (ADR 0006).
 - Added `loading="lazy"` to the below-fold crest and poster images.
-- Staggered below-fold initialisation and delayed the hero canvas animation until 1.5 s after load, removing the flaky 163 ms Total Blocking Time task.
+- Staggered below-fold initialisation and delayed the hero canvas animation until 1.5 s after load. Local TBT improved, but a live run still measured 189 ms.
 - Added a root `/gallery.html` redirect so the URL published in the README resolves to `/docs/gallery.html`.
 - Five consecutive local production Lighthouse runs scored 100 performance.
 
