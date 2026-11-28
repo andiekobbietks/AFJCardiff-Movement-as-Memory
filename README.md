@@ -678,14 +678,15 @@ Modern evergreen browsers. Camera scanning requires a secure context (HTTPS or l
 
 ### Lighthouse audit (13.6.0, 2026-11-28)
 
-| Category | Score | Source |
-|---|---|---|
-| Performance | 87 | CLI, production build (`vite preview :4173`) |
-| Accessibility | 100 | In-app Lighthouse run |
-| Best Practices | 100 | In-app Lighthouse run |
-| SEO | 100 | In-app Lighthouse run |
+One full CLI run against the production build (`vite preview :4173`), with mobile emulation, simulated slow 4G and 4× CPU slowdown. No runtime error. Report: `afj-lighthouse-full-prod.json` in the audit workspace.
 
-The CLI run used mobile emulation, simulated slow 4G and 4× CPU slowdown. Its metrics:
+| Category | Score |
+|---|---|
+| Performance | 87 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 66 |
+| Agentic Browsing | 95 |
 
 | Metric | Value |
 |---|---|
@@ -695,15 +696,17 @@ The CLI run used mobile emulation, simulated slow 4G and 4× CPU slowdown. Its m
 | Total Blocking Time | 0 ms |
 | Speed Index | 1.70 s |
 | Time to Interactive | 3.48 s |
-| Server response time | 12 ms |
+| Server response time | 8 ms |
 
-The dev server (`:3000`) scored 65 with LCP 12.38 s. Vite's HMR client and inline module payload inflate that result, so **87 is the shipped-site figure**. The in-app run reported zero failed audits and no console warnings or errors.
+**Why SEO is 66:** `is-crawlable` is the only failing SEO audit. It fails because the staging page carries `<meta name="robots" content="noindex, nofollow">`, which is intended until public launch on 3 Dec. Launch-state SEO was not measured.
+
+Earlier dev-server (`:3000`) CLI runs scored 65 and 69. Vite's HMR client and inline module payload inflate those results; **87 is the shipped-site figure**.
 
 **Fixed during earlier audits:**
 - 404 on `/favicon.ico` → added favicon.
 - `label-content-name-mismatch` on 4 track-panel buttons → removed `aria-label` so visible text serves as accessible name.
 
-**Remaining opportunities (non-blocking):** 37 KiB of unused JS in `index.html`; CLS 0.117 traced to `footer#site-footer` shifting when the poster image loads. INP was not measured — Total Blocking Time (0 ms) and max potential FID (16 ms) are not INP.
+**Remaining opportunities (non-blocking):** 37 KiB of unused JS in `index.html`; CLS 0.117 traced to `footer#site-footer` shifting when the poster image loads, which is also the one failing audit in Agentic Browsing. INP was not measured — Total Blocking Time (0 ms) and max potential FID (16 ms) are not INP.
 
 ### UK mobile adoption (StatCounter, Oct 2026)
 - **iOS 50.1% / Android 49.9%** of UK mobile web traffic.

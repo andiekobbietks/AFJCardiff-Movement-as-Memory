@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.5 — 2026-11-28
+
+- Replaced the mixed-source Lighthouse table with one full four-category CLI run on the production build: 87 performance, 100 accessibility, 100 best practices, 66 SEO, 95 agentic browsing.
+- Documented why staging SEO is 66: the `is-crawlable` audit fails on the intentional `noindex` meta; no other SEO audit fails.
+
 ## v0.1.4 — 2026-11-28
 
 - Corrected the README Lighthouse table: production performance 87 (not 69), LCP 3.44 s (not 12.6 s), Best Practices 100 (not 96). Added the measured metric table, source column, and the CLS/unused-JS/INP notes.
