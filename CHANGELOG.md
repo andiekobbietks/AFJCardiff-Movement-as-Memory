@@ -5,6 +5,7 @@
 - Render the footer only when it approaches the viewport, removing its layout work from startup (ADR 0009).
 - Added ADR 0009 and corrected the README with all eight live v0.1.8 Lighthouse results.
 - Four of five local production runs scored 100 performance.
+- Five live Pages runs scored 99, 100, 100, 99 and 97. CLS was 0 on all five; one TBT spike of 190 ms remains.
 
 ## v0.1.8 — 2026-11-28
 
