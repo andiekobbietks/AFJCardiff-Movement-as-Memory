@@ -598,6 +598,26 @@ Short WebM captures of every key interaction, recorded from the dev build with a
 
 Scan results record to a per-device daily summary (unique tickets, by tier) and can be exported as CSV.
 
+## Scanner limits and intended use
+
+**The scanner is a door-side fallback and demo, not a ticketing authority.** Eventbrite (organiser: AFJ Cardiff) is the source of truth for who paid and who entered. Use the Eventbrite Organizer app for authoritative check-in.
+
+What it is for:
+
+- Front-of-house/box office on 5 Dec: scan a QR or type a code on any phone, with no Organizer app install and no staff login.
+- A local tally by ticket tier, a CSV handover to the organiser, and undo for mis-scans.
+- A working demo of the entry flow for reviewers.
+
+What it does **not** do as shipped (2026-11-28):
+
+1. **No live validation.** `scanner.verifyEndpoint` in `public/data/cms-config.json` is empty, so no request is sent to Eventbrite. Codes are checked locally only.
+2. **Format-only pass.** Any code starting `AFJ-`, `EB-`, `EVT-` or `WMC-`, any Eventbrite-shaped URL, a 10–24 digit barcode or a JSON payload is reported as valid by the format fallback in `index.html`. A made-up code with the right shape passes.
+3. **Sample registry.** The four passes under `scanner.passes` in `cms-config.json` are demo names, not real ticket holders.
+4. **Per-device duplicates.** Check-ins are stored in `localStorage` under `afj5.checkins`, capped at 50 records. Two phones at the door do not share state, so a guest scanned on phone A can be scanned again on phone B.
+5. **No server.** Clearing site data or switching browser removes the log. Export CSV before doing either.
+
+To make the scanner authoritative, set `scanner.verifyEndpoint` to a backend that settles the code against Eventbrite and returns `{ status: "valid" | "checked_in" | "invalid", tier, holder }`. Until that exists, do not use this scanner as the only entry check.
+
 ## Content management (Sveltia CMS, Decap-compatible)
 
 Admin UI at `/admin/` (Sveltia CMS — drop-in Decap replacement, GitHub backend, no Netlify Identity required).

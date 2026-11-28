@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.2 — 2026-11-28
+
+- README now states the scanner's intended use and five hard limits: no live Eventbrite validation, format-only pass, sample CMS passes, per-device duplicate log, no server-side state.
+
 ## v0.1.1 — 2026-11-28
 
 - Added `public/robots.txt`: staging blocks all crawlers with Content Signals `search=no, ai-input=no, ai-train=no`.
