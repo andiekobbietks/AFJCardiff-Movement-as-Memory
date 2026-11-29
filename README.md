@@ -213,7 +213,7 @@ Draw a 16×16 movement emblem in the poster palette, add a name, download as SVG
 
 </details>
 
-## Interaction patterns (video)
+## Responsive device coverage (automated)\n\nThe repository includes a reversible Playwright visual audit for Chromium and WebKit. It captures Home, Schedule, Collective, Programme, Venue, Tickets and Badge Maker at nine phone, tablet, laptop and desktop viewport profiles, checks horizontal overflow, and produces high-quality WebP evidence. The audit runs in GitHub Actions and publishes a 30-day report artifact; it does not alter the production bundle or replace the hand-recorded interaction tutorials. These are emulated browser profiles, not physical-device certification. See [the viewport matrix and run instructions](docs/visual-audit/README.md) and [the audit workflow](.github/workflows/responsive-visual-audit.yml).\n\n## Interaction patterns (video)
 
 Short WebM captures of every key interaction, recorded from the dev build with a visible cursor (desktop) or touch ripples (mobile). Each is collapsible, with a step-by-step operating procedure. **All 23 WebMs now include synchronized TTS narration audio** (edge-tts, en-GB Sonia voice) muxed directly into the video.
 
