@@ -1,13 +1,12 @@
-# local_backend: true   # Enable for local editing via: npx @sveltia/cms-proxy-server (Sveltia) or decap-server (Decap)
-
-backend:
-  name: git-gateway
-  branch: main
-  # If using a GitHub OAuth proxy instead of Netlify Identity + Git Gateway:
-  # name: github
-  # repo: andiekobbietks/AFJCardiff-Movement-as-Memory
-  # branch: main
-  # base_url: https://your-oauth-proxy.example.com
+# INACTIVE CONFIGURATION
+# The public/admin/index.html intentionally does not load Sveltia CMS.
+# GitHub Pages does not provide Netlify Identity or Git Gateway, and no
+# GitHub OAuth proxy has been provisioned. Do not enable this file until a
+# supported authentication backend has been configured and security-reviewed.
+# Never place a personal access token or OAuth client secret in this file.
+#
+# For local-only CMS experimentation, use a separate local config and the
+# documented local backend. Public content changes currently go through PRs.
 
 media_folder: "public/assets/uploads"
 public_folder: "/assets/uploads"
