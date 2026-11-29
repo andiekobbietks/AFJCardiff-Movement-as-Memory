@@ -7919,26 +7919,49 @@ const APP = (() => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code, raw: rawPayload, event: DATA.meta.name })
           });
-          if (res.ok) {
-            const data = await res.json();
-            const apiStatus = data.status || (data.valid ? "valid" : "invalid");
+          if (!res.ok) {
             renderScanResult({
-              status: apiStatus,
-              kicker: apiStatus === "valid" ? "(API Verified · Entry permitted)" : apiStatus === "checked_in" ? "(API Verified · Duplicate scan)" : "(API Rejected)",
-              headline: apiStatus === "valid" ? "Valid Ticket — Ready for Entry" : apiStatus === "checked_in" ? "Already Checked In" : "Invalid or Unrecognized Ticket",
-              desc: data.message || "Verified against configured Eventbrite/backend endpoint.",
+              status: "invalid",
+              kicker: "(Live verification unavailable)",
+              headline: "Ticket could not be verified",
+              desc: "The verification service returned an error. Do not admit on the basis of this scan. Use Eventbrite Organizer to verify the ticket.",
               code,
-              tier: data.tier || inferTierFromCode(code),
-              holder: data.holder || "Ticket Holder",
-              source: "External Verification API",
-              allowCheckIn: apiStatus === "valid",
-              detectDurationMs: apiStatus === "valid" ? resolveDurationMs() : null,
+              tier: "Unknown",
+              holder: "—",
+              source: "Verification service error",
               silentFeedback
             });
             return;
           }
+          const data = await res.json();
+          const apiStatus = data.status || (data.valid === true ? "valid" : "invalid");
+          renderScanResult({
+            status: apiStatus,
+            kicker: apiStatus === "valid" ? "(API Verified · Check-in not yet confirmed)" : apiStatus === "checked_in" ? "(API reports already checked in)" : "(API Rejected)",
+            headline: apiStatus === "valid" ? "Ticket verified" : apiStatus === "checked_in" ? "Already Checked In" : "Invalid or Unrecognized Ticket",
+            desc: data.message || "Ticket status returned by the configured verification service.",
+            code,
+            tier: data.tier || "Eventbrite ticket",
+            holder: data.holder || "Ticket Holder",
+            source: "External Verification API",
+            allowCheckIn: false,
+            detectDurationMs: apiStatus === "valid" ? resolveDurationMs() : null,
+            silentFeedback
+          });
+          return;
         } catch (e) {
-          // Fall back to CMS + Eventbrite format verification with clear source note
+          renderScanResult({
+            status: "invalid",
+            kicker: "(Live verification unavailable)",
+            headline: "Ticket could not be verified",
+            desc: "The verification service could not be reached. Do not admit on the basis of this scan. Use Eventbrite Organizer to verify the ticket.",
+            code,
+            tier: "Unknown",
+            holder: "—",
+            source: "Verification service unavailable",
+            silentFeedback
+          });
+          return;
         }
       }
 
@@ -8015,16 +8038,14 @@ const APP = (() => {
 
       if (matchesPrefix || matchesEventbriteUrl || matchesBarcode || matchesJson) {
         renderScanResult({
-          status: "valid",
-          kicker: "(AFJ / Eventbrite QR format · Entry permitted)",
-          headline: "Valid Eventbrite / AFJ Format",
-          desc: "Format verified locally. Connect an Eventbrite proxy endpoint in settings for live barcode settlement.",
+          status: "invalid",
+          kicker: "(Format recognised · Not verified)",
+          headline: "Ticket not verified",
+          desc: "A QR or barcode format match does not prove that a ticket exists, is paid, has not been refunded, or has not already been used. Verify it in Eventbrite Organizer.",
           code,
           tier: inferTierFromCode(code),
-          holder: "Eventbrite Guest",
-          source: matchesEventbriteUrl ? "Eventbrite QR URL" : matchesBarcode ? "Eventbrite Barcode" : "AFJ Ticket Format",
-          allowCheckIn: true,
-          detectDurationMs: resolveDurationMs(),
+          holder: "Not retrieved",
+          source: "Local format check only",
           silentFeedback
         });
         return;
