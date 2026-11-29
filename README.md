@@ -12,11 +12,13 @@
 
 ## What this repo is
 
-A single-page, zero-backend event site plus an on-the-door **QR ticket scanner** and a **Sveltia CMS** (Decap-compatible) for editing event, programme, speakers, tickets and scanner data. It is a Vite MPA (multi-page app) built from the Google AI Studio template, shipped as one self-contained `index.html` (all CSS and JS inlined) with a Vite dev server and a static build output.
+A single-page, zero-backend event site plus an on-the-door **QR ticket scanner** and a reviewed GitHub pull-request workflow for editing event, programme, speakers and ticket display data. It is a Vite MPA (multi-page app) built from the Google AI Studio template, shipped as one self-contained `index.html` (all CSS and JS inlined) with a Vite dev server and a static build output.
 
 Architecture decisions and the practices they replace are recorded in [`docs/adr/`](docs/adr/).
 
 ## Hosting
+
+The `/admin/` route is an editing guide, not a live CMS login. GitHub Pages does not provide Netlify Identity or Git Gateway; do not configure a public static page with a private GitHub token. Content changes are proposed through GitHub branches and pull requests, then deployed after review.
 
 - **Staging (link-only):** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/
 - Every push to `main` builds `dist/` and deploys it through `.github/workflows/deploy-pages.yml`. GitHub Pages source is set to **GitHub Actions**, not `/docs`.
@@ -36,7 +38,7 @@ Architecture decisions and the practices they replace are recorded in [`docs/adr
 - **Agenda reminders** — browser notifications + in-app banner, configurable lead time and note.
 - **Badge maker** — draw a 16×16 movement emblem in the poster palette and download as SVG.
 - **Motion system** — respects `prefers-reduced-motion`, user toggle, pixel-wipe route transitions, pointer trail.
-- **Netlify Decap CMS** at `/admin/` editing `public/data/cms-config.json`.
+- **Content editing:** `/admin/` explains the reviewed GitHub pull-request workflow. A browser CMS is intentionally not enabled on GitHub Pages because Netlify Identity/Git Gateway are not configured.
 - **Accessibility** — semantic landmarks, focus-visible outlines, keyboard navigation on grids/maps, reduced-motion support, ARIA live regions.
 
 ## Tech stack
@@ -47,7 +49,7 @@ Architecture decisions and the practices they replace are recorded in [`docs/adr
 | Language | TypeScript (type-check only, `tsc --noEmit`) |
 | Runtime | Vanilla JS (no framework) in a single `index.html` |
 | QR decode | `jsqr` + native `BarcodeDetector` |
-| CMS | Sveltia CMS (Decap-compatible, `@sveltia/cms`, GitHub backend) |
+| Content management | Reviewed GitHub pull requests against `public/data/cms-config.json`; no browser CMS backend is deployed |
 | Fonts | Inter Tight (Google Fonts) |
 | Package manager | npm (bun.lock also present) |
 
