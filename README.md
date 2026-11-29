@@ -16,6 +16,8 @@ A single-page, zero-backend event site plus an on-the-door **QR ticket scanner**
 
 Architecture decisions and the practices they replace are recorded in [`docs/adr/`](docs/adr/).
 
+The Eventbrite-connected operations design, public API capability assessment and check-in limitations are documented in [`docs/operations/eventbrite-integration.md`](docs/operations/eventbrite-integration.md).
+
 ## Hosting
 
 - **Staging (link-only):** https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/
