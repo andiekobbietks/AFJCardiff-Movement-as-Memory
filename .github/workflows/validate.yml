@@ -2,7 +2,7 @@ name: Validate AFJ Cardiff
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, ci/event-data-validation]
   workflow_dispatch:
 
 permissions:
