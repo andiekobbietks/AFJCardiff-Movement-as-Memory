@@ -755,3 +755,7 @@ No license file present in the repository; all rights reserved by AFJ Cardiff un
 ---
 
 _Screenshots captured from the dev build (`npm run dev`, port 3000) on 2026-11-28._
+
+## AFJ operations API architecture
+
+The end-to-end target design for the planned `api.afjcardiff.com` service, including identity, Eventbrite OAuth, QR verification, webhook processing, reconciliation, data model, security, failure handling and deployment gates, is documented in [`docs/architecture/api-afjcardiff-end-to-end.md`](docs/architecture/api-afjcardiff-end-to-end.md). The machine-readable API contract is [`docs/architecture/api-openapi.yaml`](docs/architecture/api-openapi.yaml). These are specifications, not evidence that the API hostname or backend has been deployed.
