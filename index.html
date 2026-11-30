@@ -9425,7 +9425,7 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   if (!params.has("kiosk")) return;
   const style = document.createElement("style");
   style.textContent = `
-    body.kiosk-mode { overflow: hidden; }
+    html.kiosk-mode, body.kiosk-mode { overflow: hidden; height: 100%; touch-action: none; }
     body.kiosk-mode header, body.kiosk-mode nav, body.kiosk-mode footer,
     body.kiosk-mode #site-footer, body.kiosk-mode .top-btn,
     body.kiosk-mode section:not(#hero) { display: none !important; }
@@ -9442,6 +9442,16 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   `;
   document.head.appendChild(style);
   document.body.classList.add("kiosk-mode");
+  document.documentElement.classList.add("kiosk-mode");
+  const block = (e) => {
+    if (e.type === "keydown" && (e.key === "Escape" || e.key === "F11")) return;
+    e.preventDefault();
+  };
+  window.addEventListener("wheel", block, { passive: false });
+  window.addEventListener("touchmove", block, { passive: false });
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowDown","ArrowUp","PageDown","PageUp"," "].includes(e.key)) e.preventDefault();
+  });
 
   const overlay = document.createElement("div");
   overlay.className = "kiosk-overlay";
