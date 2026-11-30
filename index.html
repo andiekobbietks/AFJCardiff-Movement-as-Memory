@@ -9441,7 +9441,7 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
     body.kiosk-mode .hero-canvas { aspect-ratio: auto; height: 60vh; max-width: 100%; }
     body.kiosk-mode .hero-caption, body.kiosk-mode .t-micro { font-size: 2rem; }
     body.kiosk-mode .kiosk-overlay {
-      position: fixed; right: 32px; bottom: 32px; z-index: 9999;
+      position: fixed; top: 24px; right: 24px; z-index: 9999;
       background: rgba(8,8,8,.75); color: #fff; padding: 18px 22px;
       border-radius: 12px; font-size: 1.25rem; max-width: 340px;
     }
@@ -9472,7 +9472,7 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   const enter = document.createElement("button");
   enter.textContent = "Enter full screen";
   enter.setAttribute("aria-label", "Enter full screen kiosk mode");
-  enter.style.cssText = "position:fixed;left:24px;bottom:24px;z-index:9999;";
+  enter.style.cssText = "position:fixed;left:24px;top:24px;z-index:9999;";
   document.body.appendChild(enter);
   enter.addEventListener("click", () => {
     document.documentElement.requestFullscreen?.();
