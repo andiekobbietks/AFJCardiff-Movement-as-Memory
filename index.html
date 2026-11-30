@@ -9483,7 +9483,6 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   const isKiosk = new URLSearchParams(location.search).has("kiosk");
   if (!reduceMotion || isKiosk) {
     const startCycle = () => {
-      window.__startCycleCalled = true;
       const canvas = document.getElementById("hero-canvas");
       if (canvas) {
         setInterval(() => { const c = document.getElementById("hero-canvas"); if (c) c.click(); }, 4000);
