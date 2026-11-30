@@ -9485,7 +9485,7 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
       const canvas = document.getElementById("hero-canvas");
       if (canvas) {
         window.__kioskIntervalStarted = true;
-        setInterval(() => canvas.click(), 4000);
+        setInterval(() => { window.__kioskTick = (window.__kioskTick || 0) + 1; canvas.click(); }, 4000);
       } else {
         setTimeout(startCycle, 500);
       }
