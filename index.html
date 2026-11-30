@@ -9475,11 +9475,18 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    setTimeout(() => {
+  const isKiosk = new URLSearchParams(location.search).has("kiosk");
+  if (!reduceMotion || isKiosk) {
+    const startCycle = () => {
       const canvas = document.getElementById("hero-canvas");
-      if (canvas) setInterval(() => canvas.click(), 4000);
-    }, 2500);
+      if (canvas) {
+        window.__kioskIntervalStarted = true;
+        setInterval(() => canvas.click(), 4000);
+      } else {
+        setTimeout(startCycle, 500);
+      }
+    };
+    setTimeout(startCycle, 1000);
   }
 })();
 </script>
