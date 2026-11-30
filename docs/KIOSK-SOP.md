@@ -1,7 +1,7 @@
 # Kiosk launch (AFJ Cardiff)
 
 ## Web kiosk mode
-Open: `https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/?kiosk=1`
+Open: `https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/?kiosk=1&v=2`
 
 - Full-screen hero with auto-cycling glyphs.
 - Ticket link shown bottom-right.
