@@ -5675,7 +5675,7 @@ const APP = (() => {
     }
 
     canvas.addEventListener("click", () => {
-      if (!state.motionOn) return;
+      if (!state.motionOn && !new URLSearchParams(location.search).has("kiosk")) return;
       cycleIdx = (cycleIdx + 1) % DATA.copy.heroCycle.length;
       buildParticlesForTarget(cycleIdx, false);
       scheduleNext();
@@ -9474,10 +9474,12 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
     enter.remove();
   });
 
-  const canvas = document.getElementById("hero-canvas");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (canvas && !reduceMotion) {
-    setInterval(() => canvas.click(), 4000);
+  if (!reduceMotion) {
+    setTimeout(() => {
+      const canvas = document.getElementById("hero-canvas");
+      if (canvas) setInterval(() => canvas.click(), 4000);
+    }, 2500);
   }
 })();
 </script>
