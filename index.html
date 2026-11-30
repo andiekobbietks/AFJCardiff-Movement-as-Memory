@@ -9426,10 +9426,8 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
 </script>
 <script>
 (function () {
-  window.__kioskScriptRan = true;
   const params = new URLSearchParams(location.search);
   if (!params.has("kiosk")) return;
-  window.__kioskParam = true;
   const style = document.createElement("style");
   style.textContent = `
     html.kiosk-mode, body.kiosk-mode { overflow: hidden !important; height: 100% !important; touch-action: none; }
@@ -9484,13 +9482,11 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isKiosk = new URLSearchParams(location.search).has("kiosk");
   if (!reduceMotion || isKiosk) {
-    window.__kioskBranch = true;
     const startCycle = () => {
       window.__startCycleCalled = true;
       const canvas = document.getElementById("hero-canvas");
       if (canvas) {
-        window.__kioskIntervalStarted = true;
-        setInterval(() => { window.__kioskTick = (window.__kioskTick || 0) + 1; canvas.click(); }, 4000);
+        setInterval(() => canvas.click(), 4000);
       } else {
         setTimeout(startCycle, 500);
       }
