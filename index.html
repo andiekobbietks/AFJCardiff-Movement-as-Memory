@@ -9486,7 +9486,7 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
       window.__startCycleCalled = true;
       const canvas = document.getElementById("hero-canvas");
       if (canvas) {
-        setInterval(() => canvas.click(), 4000);
+        setInterval(() => { const c = document.getElementById("hero-canvas"); if (c) c.click(); }, 4000);
       } else {
         setTimeout(startCycle, 500);
       }
