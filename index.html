@@ -5418,8 +5418,9 @@ const APP = (() => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const kioskMode = new URLSearchParams(location.search).has("kiosk");
     let cssW = 0, cssH = 0, dpr = 1;
-    let isMobile = window.innerWidth < 768;
+    let isMobile = kioskMode ? true : (window.innerWidth < 768);
     let cycleIdx = 0;
     let particles = [];
     let morphStart = 0;
@@ -5444,7 +5445,7 @@ const APP = (() => {
 
     function sizeCanvas() {
       const rect = canvas.getBoundingClientRect();
-      isMobile = window.innerWidth < 768;
+      isMobile = kioskMode ? true : (window.innerWidth < 768);
       cssW = rect.width;
       cssH = rect.height;
       if (cssW <= 0 || cssH <= 0) return;
@@ -9438,7 +9439,7 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
     body.kiosk-mode section:not(#hero) { display: none !important; }
     body.kiosk-mode #hero { position: fixed; inset: 0; min-height: 100vh; z-index: 1; }
     body.kiosk-mode .hero-sec { padding: 4vw; }
-    body.kiosk-mode .hero-canvas { aspect-ratio: auto; height: 60vh; max-width: 100%; }
+    body.kiosk-mode .hero-canvas { aspect-ratio: 31 / 20; height: auto; max-height: 85vh; max-width: 100%; }
     body.kiosk-mode .hero-caption, body.kiosk-mode .t-micro { font-size: 2.2rem; line-height: 1.1; }
     body.kiosk-mode .kiosk-overlay {
       position: fixed; top: 24px; right: 24px; z-index: 9999;
