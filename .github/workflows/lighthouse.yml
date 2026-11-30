@@ -1,0 +1,25 @@
+name: Lighthouse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/
+            https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/gallery.html
+          uploadArtifacts: true
