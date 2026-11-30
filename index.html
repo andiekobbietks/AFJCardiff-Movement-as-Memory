@@ -9419,5 +9419,44 @@ const APP = (() => {
 
 document.addEventListener("DOMContentLoaded", () => APP.init());
 </script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("kiosk")) return;
+  const style = document.createElement("style");
+  style.textContent = `
+    body.kiosk-mode header, body.kiosk-mode nav, body.kiosk-mode footer,
+    body.kiosk-mode #site-footer, body.kiosk-mode .top-btn { display: none !important; }
+    body.kiosk-mode #hero { min-height: 100vh; }
+    body.kiosk-mode .kiosk-overlay {
+      position: fixed; right: 24px; bottom: 24px; z-index: 9999;
+      background: rgba(8,8,8,.7); color: #fff; padding: 12px 16px;
+      border-radius: 10px; font-size: 14px; max-width: 260px;
+    }
+    body.kiosk-mode .kiosk-overlay a { color: #F7F40F; }
+  `;
+  document.head.appendChild(style);
+  document.body.classList.add("kiosk-mode");
+
+  const overlay = document.createElement("div");
+  overlay.className = "kiosk-overlay";
+  overlay.innerHTML = '<div><strong>AFJ Cardiff</strong><br>Sat 5 Dec · Doors 16:45<br><a href="#/tickets">Get tickets</a></div>';
+  document.body.appendChild(overlay);
+
+  const enter = document.createElement("button");
+  enter.textContent = "Enter full screen";
+  enter.style.cssText = "position:fixed;left:24px;bottom:24px;z-index:9999;";
+  document.body.appendChild(enter);
+  enter.addEventListener("click", () => {
+    document.documentElement.requestFullscreen?.();
+    enter.remove();
+  });
+
+  const canvas = document.getElementById("hero-canvas");
+  if (canvas) {
+    setInterval(() => canvas.click(), 4000);
+  }
+})();
+</script>
 </body>
 </html>
