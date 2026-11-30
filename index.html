@@ -3067,6 +3067,11 @@ dialog.raster-dialog.qr-dialog {
   border-bottom: var(--rule);
 }
 </style>
+<style>
+  img, video, canvas { max-width: 100%; height: auto; }
+  dialog.raster-dialog { max-width: min(680px, calc(100vw - 24px)); }
+  .kiosk-overlay { max-width: calc(100vw - 32px); }
+</style>
 </head>
 <body data-surface="ink">
 <a class="skip-link" href="#main">Skip to content</a>
