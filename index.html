@@ -9425,9 +9425,11 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   if (!params.has("kiosk")) return;
   const style = document.createElement("style");
   style.textContent = `
+    body.kiosk-mode { overflow: hidden; }
     body.kiosk-mode header, body.kiosk-mode nav, body.kiosk-mode footer,
-    body.kiosk-mode #site-footer, body.kiosk-mode .top-btn { display: none !important; }
-    body.kiosk-mode #hero { min-height: 100vh; }
+    body.kiosk-mode #site-footer, body.kiosk-mode .top-btn,
+    body.kiosk-mode section:not(#hero) { display: none !important; }
+    body.kiosk-mode #hero { position: fixed; inset: 0; min-height: 100vh; z-index: 1; }
     body.kiosk-mode .hero-sec { padding: 4vw; }
     body.kiosk-mode .hero-caption, body.kiosk-mode .t-micro { font-size: 1.4rem; }
     body.kiosk-mode .kiosk-overlay {
