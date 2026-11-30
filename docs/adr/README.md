@@ -15,6 +15,6 @@ only mentioned where a decision affects it.
 | [0007](adr-0007-lazy-jsqr.md) | Load jsQR only when the scanner needs it | Accepted | Eager jsQR import in the page head |
 | [0008](adr-0008-lazy-below-fold-initialisation.md) | Initialise below-fold sections on approach | Accepted | ADR 0004's startup-splitting decision |
 | [0009](adr-0009-defer-footer-render.md) | Render the footer on scroll approach | Accepted | ADR 0004's startup footer rendering |
-
+| [0010](adr-0010-click-timed-gallery-narration.md) | Click-timed narration for the gallery videos | Accepted | Truncated audio and fixed-length clips with no action link |
 An ADR is not changed in place. If a decision changes, write a new numbered record
 that names the one it supersedes.

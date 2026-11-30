@@ -28,5 +28,3 @@ caused by images without intrinsic size.
   because staging `noindex` is intentional (ADR 0002).
 - Representative metrics: FCP and LCP ~1.13 s, CLS 0, TBT 44–74 ms.
 - Still open: 37 KiB of unused JS in `index.html`; INP has not been measured.
-- The 100 score was measured on local preview only. Live GitHub Pages runs scored
-  96 and 90; see ADR 0008.
