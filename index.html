@@ -9459,11 +9459,13 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
 
   const overlay = document.createElement("div");
   overlay.className = "kiosk-overlay";
-  overlay.innerHTML = '<div><strong>AFJ Cardiff</strong><br>Sat 5 Dec · Doors 16:45<br><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/%23/tickets" alt="Tickets QR"><br><a href="#/tickets">Get tickets</a></div>';
+  overlay.setAttribute("aria-live", "polite");
+  overlay.innerHTML = '<div><strong>AFJ Cardiff</strong><br>Sat 5 Dec · Doors 16:45<br><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/%23/tickets" alt="QR code linking to ticket booking"><br><a href="#/tickets">Get tickets</a></div>';
   document.body.appendChild(overlay);
 
   const enter = document.createElement("button");
   enter.textContent = "Enter full screen";
+  enter.setAttribute("aria-label", "Enter full screen kiosk mode");
   enter.style.cssText = "position:fixed;left:24px;bottom:24px;z-index:9999;";
   document.body.appendChild(enter);
   enter.addEventListener("click", () => {
@@ -9472,7 +9474,8 @@ document.addEventListener("DOMContentLoaded", () => APP.init());
   });
 
   const canvas = document.getElementById("hero-canvas");
-  if (canvas) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && !reduceMotion) {
     setInterval(() => canvas.click(), 4000);
   }
 })();
