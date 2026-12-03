@@ -1,0 +1,47 @@
+name: Responsive visual audit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "quality/responsive-gallery-audit"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: responsive-visual-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      # Keep the audit runner isolated from the production dependency graph
+      # until its value and maintenance cost have been reviewed.
+      - name: Install temporary visual-audit tooling
+        run: npm install --no-save --package-lock=false @playwright/test
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Build production site
+        run: npm run build
+      - name: Run responsive capture and layout checks
+        run: npx playwright test --config=playwright.visual.config.mjs
+      - name: Upload visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: afj-responsive-visual-audit-${{ github.run_number }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 30
