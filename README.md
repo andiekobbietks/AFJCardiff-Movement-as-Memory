@@ -630,26 +630,13 @@ Accepted scans feed a per-device daily summary (unique tickets, by tier), capped
 
 Set `scanner.verifyEndpoint` to a backend that settles each code against Eventbrite and returns `{ status: "valid" | "checked_in" | "invalid", tier, holder }`. Once that endpoint exists, step 1 runs and its answer takes precedence over the local checks. Until then: **use Eventbrite Organizer as the entry authority and treat this scanner as a secondary tally.**
 
-## Content management (Sveltia CMS, Decap-compatible)
+## Content management
 
-Admin UI at `/admin/` (Sveltia CMS — drop-in Decap replacement, GitHub backend, no Netlify Identity required).
+The `/admin/` route is an editing guide, not a live CMS login. GitHub Pages is static hosting and does not provide Netlify Identity or Git Gateway. Do not configure a public static page with a private GitHub token.
 
-Editable via `public/admin/config.yml` → collection `afj_config` → file `public/data/cms-config.json`:
+Edit approved public event information in `public/data/cms-config.json` on a feature branch, open a pull request, review the rendered changes, and merge only after validation. Keep attendee names, ticket identifiers, contact lists, credentials and private operational notes out of public files.
 
-- Event details (organiser, subtitle, date, doors, venue).
-- Ticket tiers (id, name, price, allocation, sold, left, includes, colour).
-- QR scanner (verify endpoint, Eventbrite organiser, accepted prefixes, registered passes with status).
-- Programme sessions (id, day, start, end, room, type, track, speakers, title, abstract).
-- Collective (speakers: id, name, role, org, city, track, bio). Portraits are matched by id from built-in pixel data.
-- FAQ (question/answer).
-- Copy (hero, about, schedule, speakers, talks, venue, badge, colophon, honesty, countdown).
-- Navigation links (reorder / hide) and Home section order (reorder / hide) and feature toggles (badge maker, QR scanner, reminders, agenda, capacity grid, poster wall, countdown).
-
-Media uploads go to `public/assets/uploads`.
-
-At runtime, `loadCmsConfig()` fetches `./data/cms-config.json` and hydrates DATA (tickets, scanner, sessions, speakers, faq, copy, tracks, days, rooms, event). If the fetch fails, built-in DATA is used. Re-renders the active route.
-
-> Sveltia auth: uses the configured backend. With `git-gateway` (default), needs Netlify Identity + Git Gateway on a Netlify deploy. With `github` backend, needs an OAuth proxy (or use `local_backend: true` for local editing via the Sveltia proxy server). See `public/admin/config.yml` for the commented `local_backend` line.
+A browser CMS remains disabled until a separately operated and secured OAuth integration has been provisioned and tested. The current supported editing process is documented in [the content change workflow](docs/content-change-workflow.md).
 
 ## Configuration
 
