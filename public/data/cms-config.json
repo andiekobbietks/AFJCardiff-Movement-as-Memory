@@ -40,25 +40,25 @@
     "passes": [
       {
         "code": "AFJ-EB-2026-001",
-        "holder": "Amara Okafor",
+        "holder": "Demo Guest A",
         "tier": "Early Bird",
         "status": "valid"
       },
       {
         "code": "AFJ-GA-2026-002",
-        "holder": "Tunde Adeyemi",
+        "holder": "Demo Guest B",
         "tier": "General Admission",
         "status": "valid"
       },
       {
         "code": "AFJ-VIP-2026-003",
-        "holder": "Nadia Mensah",
+        "holder": "Demo Guest C",
         "tier": "Collective Guest",
         "status": "valid"
       },
       {
         "code": "AFJ-USED-2026-004",
-        "holder": "Kwame Boateng",
+        "holder": "Demo Guest D",
         "tier": "Early Bird",
         "status": "checked_in"
       }

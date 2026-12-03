@@ -3,22 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>AFJ Cardiff — CMS Admin</title>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="AFJ Cardiff event content editing instructions." />
+  <title>AFJ Cardiff — Content editing</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #080808; color: #f5f2e9; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; box-sizing: border-box; }
+    main { width: min(100%, 42rem); border: 1px solid #555; padding: clamp(1.5rem, 5vw, 3rem); }
+    h1 { line-height: 1.1; } p, li { line-height: 1.65; }
+    a { color: #f7f40f; } code { overflow-wrap: anywhere; }
+    .notice { border-left: 4px solid #f7f40f; padding: .75rem 1rem; background: #171717; }
+  </style>
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
-  <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", function (user) {
-        if (!user) {
-          window.netlifyIdentity.on("login", function () {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-  </script>
+  <main>
+    <p>AFJ CARDIFF · MOVEMENT AS MEMORY</p>
+    <h1>Event content editing</h1>
+    <p class="notice"><strong>The browser CMS is not enabled on this GitHub Pages deployment.</strong> GitHub Pages is static hosting and does not provide Netlify Identity or Git Gateway. This page deliberately does not load a non-working or unauthenticated CMS.</p>
+    <h2>How to propose an update</h2>
+    <ol>
+      <li>Open the <a href="https://github.com/andiekobbietks/AFJCardiff-Movement-as-Memory/blob/main/public/data/cms-config.json">event content file</a>.</li>
+      <li>Use GitHub's edit control to make the proposed change. GitHub will ask you to create a branch and pull request.</li>
+      <li>Describe the change and submit the pull request for review. Do not put attendee names, ticket codes, personal data, or credentials in this public file.</li>
+      <li>After review and merge, the Pages workflow publishes the updated static content.</li>
+    </ol>
+    <p>For technical changes, use the repository's normal pull-request process. Ticket sales and entry remain managed in Eventbrite; this website is not the ticketing system.</p>
+    <p><a href="../">Return to the event website</a></p>
+  </main>
 </body>
 </html>
