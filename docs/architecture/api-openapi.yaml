@@ -1,0 +1,339 @@
+openapi: 3.1.0
+info:
+  title: AFJ Cardiff Operations API
+  version: 0.1.0
+  description: >
+    Contract for the AFJ staff operations backend. Eventbrite remains authoritative
+    for tickets and check-in. This API verifies tickets but does not commit an
+    Eventbrite check-in.
+servers:
+  - url: https://api.afjcardiff.com
+    description: Planned production origin; not yet provisioned
+  - url: http://localhost:8080
+    description: Local development
+tags:
+  - name: Health
+  - name: Staff
+  - name: Events
+  - name: Tickets
+  - name: Eventbrite
+  - name: Webhooks
+  - name: Administration
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      operationId: liveness
+      summary: Process liveness
+      responses:
+        '200':
+          description: Process is running
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: readiness
+      summary: Dependency readiness without exposing internal details
+      responses:
+        '200':
+          description: Ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: Not ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/me:
+    get:
+      tags: [Staff]
+      security: [{staffBearer: []}]
+      operationId: getCurrentStaff
+      responses:
+        '200':
+          description: Current staff identity and roles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffMe'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /v1/events/current:
+    get:
+      tags: [Events]
+      security: [{staffBearer: []}]
+      operationId: getCurrentEvent
+      responses:
+        '200':
+          description: Configured event summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSummary'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /v1/connection/eventbrite:
+    get:
+      tags: [Eventbrite]
+      security: [{staffBearer: []}]
+      operationId: getEventbriteConnection
+      responses:
+        '200':
+          description: Safe connection status; never returns credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectionStatus'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/tickets/verify:
+    post:
+      tags: [Tickets]
+      security: [{staffBearer: []}]
+      operationId: verifyTicket
+      summary: Verify a scanned ticket against live Eventbrite data
+      description: >
+        Does not check an attendee in. For a valid not-yet-checked-in ticket,
+        staff must complete the action in Eventbrite Organizer. Never accepts
+        barcode format or a local/demo fixture as proof of validity.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [barcode]
+              properties:
+                barcode:
+                  type: string
+                  minLength: 1
+                  maxLength: 512
+                  writeOnly: true
+      responses:
+        '200':
+          description: Verification outcome; unavailable is not valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationResult'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /v1/sync/status:
+    get:
+      tags: [Administration]
+      security: [{staffBearer: []}]
+      operationId: getSyncStatus
+      responses:
+        '200':
+          description: Sync freshness and queue counts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncStatus'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/admin/sync:
+    post:
+      tags: [Administration]
+      security: [{staffBearer: []}]
+      operationId: requestReconciliation
+      responses:
+        '202':
+          description: Reconciliation accepted for asynchronous processing
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {const: queued}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+  /v1/admin/eventbrite/connect:
+    post:
+      tags: [Eventbrite, Administration]
+      security: [{staffBearer: []}]
+      operationId: beginEventbriteOAuth
+      responses:
+        '200':
+          description: OAuth redirect URL
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [authorizationUrl]
+                properties:
+                  authorizationUrl: {type: string, format: uri}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/oauth/eventbrite/callback:
+    get:
+      tags: [Eventbrite]
+      operationId: eventbriteOAuthCallback
+      parameters:
+        - in: query
+          name: code
+          required: true
+          schema: {type: string}
+        - in: query
+          name: state
+          required: true
+          schema: {type: string}
+      responses:
+        '303':
+          description: Redirect to AFJ console after validated OAuth exchange
+        '400':
+          description: Invalid or expired OAuth state
+  /v1/webhooks/eventbrite:
+    post:
+      tags: [Webhooks]
+      operationId: receiveEventbriteWebhook
+      summary: Durably accept an Eventbrite notification
+      description: >
+        Public HTTPS ingress. Validate payload and referenced resource server-side,
+        persist an idempotent inbox item before returning 2xx. Do not assume a
+        webhook signature scheme unless confirmed by current Eventbrite docs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '202':
+          description: Notification durably queued
+        '400':
+          description: Malformed or disallowed notification
+        '413':
+          description: Payload too large
+        '429':
+          description: Rate limited
+        '503':
+          description: Could not durably accept notification; sender may retry
+components:
+  securitySchemes:
+    staffBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status: {type: string, enum: [ok, ready]}
+    StaffMe:
+      type: object
+      required: [subject, displayName, roles]
+      properties:
+        subject: {type: string}
+        displayName: {type: string}
+        roles:
+          type: array
+          items: {type: string, enum: [owner, admin, door_staff, read_only]}
+    EventSummary:
+      type: object
+      required: [eventId, name, timezone, authority]
+      properties:
+        eventId: {type: string}
+        name: {type: string}
+        timezone: {type: string}
+        startsAt: {type: string, format: date-time}
+        authority: {const: eventbrite}
+    ConnectionStatus:
+      type: object
+      required: [status, authority, lastSuccessfulSync]
+      properties:
+        status: {type: string, enum: [connected, degraded, disconnected, awaiting_authorisation]}
+        authority: {const: eventbrite}
+        eventName: {type: string}
+        lastSuccessfulSync: {type: [string, 'null'], format: date-time}
+        requiredPermissionsVerified: {type: boolean}
+    VerificationResult:
+      type: object
+      required: [outcome, eventbriteAuthority, checkInAction]
+      properties:
+        outcome:
+          type: string
+          enum: [valid_not_checked_in, already_checked_in, refunded, cancelled, invalid, verification_unavailable]
+        eventbriteAuthority: {const: true}
+        checkInAction:
+          type: string
+          enum: [eventbrite_organizer_required, none, unavailable]
+        attendee:
+          type: object
+          description: Minimal fields visible to authorised door staff only.
+          properties:
+            displayName: {type: string}
+            ticketClass: {type: string}
+            attendeeReference: {type: string}
+        checkedInAt: {type: [string, 'null'], format: date-time}
+        message: {type: string}
+    SyncStatus:
+      type: object
+      required: [status, lastSuccessfulSync, pendingWebhooks]
+      properties:
+        status: {type: string, enum: [healthy, delayed, failed]}
+        lastSuccessfulSync: {type: [string, 'null'], format: date-time}
+        pendingWebhooks: {type: integer, minimum: 0}
+        deadLetterCount: {type: integer, minimum: 0}
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        requestId: {type: string}
+  responses:
+    Unauthorized:
+      description: Missing or invalid staff session
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Staff role does not permit this action
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    RateLimited:
+      description: Request rate limit exceeded
+      headers:
+        Retry-After:
+          schema: {type: integer}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unavailable:
+      description: Verification or dependency unavailable; never treat as valid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

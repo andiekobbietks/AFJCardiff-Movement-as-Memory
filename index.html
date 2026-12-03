@@ -5022,7 +5022,7 @@ const APP = (() => {
         <div class="capacity-svg-wrap" tabindex="0" role="img" aria-label="Capacity grid: ${soldTotal} of ${total} places reserved, ${openTotal} available. Use arrow keys to inspect cells.">
           <svg class="capacity-svg" viewBox="0 0 ${vbW} ${vbH}" shape-rendering="crispEdges" aria-hidden="true">${rects}<rect id="cap-focus-ring" x="0" y="0" width="${cell}" height="${cell}" fill="none" stroke="${DATA.tokens.ink}" stroke-width="2" visibility="hidden"/></svg>
         </div>
-        <figcaption class="t-micro" style="margin-top:8px;">(Fig. 1 — Dance House | Tŷ Dawns capacity: ${total} cells, one per admission place.)</figcaption>
+        <figcaption class="t-micro" style="margin-top:8px;">(Fig. 1 — Dance House | Tŷ Dawns capacity: ${total} cells, one per admission place.) Ticket figures are a manually maintained snapshot, not live Eventbrite inventory. Check Eventbrite for current availability.</figcaption>
         <ul class="capacity-legend t-micro">
           ${DATA.tickets.map(t => `<li class="legend-item"><span class="legend-swatch" style="background:${t.color}"></span>${esc(t.name)} (£${t.price}), ${t.sold} reserved</li>`).join("")}
           <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.sodium}"></span>Available, ${openTotal}</li>
@@ -7521,6 +7521,7 @@ const APP = (() => {
             <div>
               <p class="t-micro">(Entry verification · Doors 16:45)</p>
               <h2 class="t-h2" id="qr-dlg-title" style="margin-top:4px;">Ticket QR Scanner</h2>
+              <p class="t-small" role="note" style="margin-top:10px;max-width:58ch;">Secondary tally only. This static-site scanner cannot confirm payment or synchronise check-ins across devices. Use Eventbrite Organizer as the entry authority for every ticket.</p>
               <p class="t-micro qr-haptic-note" id="qr-haptic-note"></p>
             </div>
             <div class="qr-dialog-controls">
@@ -7924,26 +7925,49 @@ const APP = (() => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code, raw: rawPayload, event: DATA.meta.name })
           });
-          if (res.ok) {
-            const data = await res.json();
-            const apiStatus = data.status || (data.valid ? "valid" : "invalid");
+          if (!res.ok) {
             renderScanResult({
-              status: apiStatus,
-              kicker: apiStatus === "valid" ? "(API Verified · Entry permitted)" : apiStatus === "checked_in" ? "(API Verified · Duplicate scan)" : "(API Rejected)",
-              headline: apiStatus === "valid" ? "Valid Ticket — Ready for Entry" : apiStatus === "checked_in" ? "Already Checked In" : "Invalid or Unrecognized Ticket",
-              desc: data.message || "Verified against configured Eventbrite/backend endpoint.",
+              status: "invalid",
+              kicker: "(Live verification unavailable)",
+              headline: "Ticket could not be verified",
+              desc: "The verification service returned an error. Do not admit on the basis of this scan. Use Eventbrite Organizer to verify the ticket.",
               code,
-              tier: data.tier || inferTierFromCode(code),
-              holder: data.holder || "Ticket Holder",
-              source: "External Verification API",
-              allowCheckIn: apiStatus === "valid",
-              detectDurationMs: apiStatus === "valid" ? resolveDurationMs() : null,
+              tier: "Unknown",
+              holder: "—",
+              source: "Verification service error",
               silentFeedback
             });
             return;
           }
+          const data = await res.json();
+          const apiStatus = data.status || (data.valid === true ? "valid" : "invalid");
+          renderScanResult({
+            status: apiStatus,
+            kicker: apiStatus === "valid" ? "(API Verified · Check-in not yet confirmed)" : apiStatus === "checked_in" ? "(API reports already checked in)" : "(API Rejected)",
+            headline: apiStatus === "valid" ? "Ticket verified" : apiStatus === "checked_in" ? "Already Checked In" : "Invalid or Unrecognized Ticket",
+            desc: data.message || "Ticket status returned by the configured verification service.",
+            code,
+            tier: data.tier || "Eventbrite ticket",
+            holder: data.holder || "Ticket Holder",
+            source: "External Verification API",
+            allowCheckIn: false,
+            detectDurationMs: apiStatus === "valid" ? resolveDurationMs() : null,
+            silentFeedback
+          });
+          return;
         } catch (e) {
-          // Fall back to CMS + Eventbrite format verification with clear source note
+          renderScanResult({
+            status: "invalid",
+            kicker: "(Live verification unavailable)",
+            headline: "Ticket could not be verified",
+            desc: "The verification service could not be reached. Do not admit on the basis of this scan. Use Eventbrite Organizer to verify the ticket.",
+            code,
+            tier: "Unknown",
+            holder: "—",
+            source: "Verification service unavailable",
+            silentFeedback
+          });
+          return;
         }
       }
 
@@ -7952,9 +7976,9 @@ const APP = (() => {
       if (existingCheckin) {
         renderScanResult({
           status: "checked_in",
-          kicker: "(Duplicate scan)",
-          headline: "Already Checked In",
-          desc: `This ticket was checked in at ${existingCheckin.checkedInAt}. Verify ID if duplicate entry is unexpected.`,
+          kicker: "(Local tally duplicate)",
+          headline: "Already scanned on this device",
+          desc: `This browser recorded a local scan at ${existingCheckin.checkedInAt}. This does not confirm Eventbrite check-in or prevent entry on another device.`,
           code,
           tier: existingCheckin.tier,
           holder: existingCheckin.holder,
@@ -7971,9 +7995,9 @@ const APP = (() => {
         if (cmsPass.status === "checked_in") {
           renderScanResult({
             status: "checked_in",
-            kicker: "(CMS Pass Registry · Used)",
-            headline: "Already Checked In",
-            desc: "Marked as checked in within the CMS pass registry.",
+            kicker: "(Static CMS fixture · Local status only)",
+            headline: "Local fixture marked used",
+            desc: "This static CMS record does not report or confirm Eventbrite check-in status.",
             code: cmsPass.code,
             tier: cmsPass.tier,
             holder: cmsPass.holder,
@@ -7985,9 +8009,9 @@ const APP = (() => {
         if (cmsPass.status === "revoked") {
           renderScanResult({
             status: "invalid",
-            kicker: "(CMS Pass Registry · Revoked)",
-            headline: "Ticket Revoked",
-            desc: "This pass has been marked revoked in the CMS pass registry.",
+            kicker: "(Static CMS fixture · Not an Eventbrite check)",
+            headline: "Local fixture marked revoked",
+            desc: "This static CMS record does not verify Eventbrite cancellation, refund or ticket validity.",
             code: cmsPass.code,
             tier: cmsPass.tier,
             holder: cmsPass.holder,
@@ -7997,16 +8021,14 @@ const APP = (() => {
           return;
         }
         renderScanResult({
-          status: "valid",
-          kicker: "(CMS Pass Registry · Entry permitted)",
-          headline: "Valid Ticket — Ready for Entry",
-          desc: "Matched in AFJ Cardiff CMS pass registry. Press Confirm Check-In to admit guest.",
+          status: "invalid",
+          kicker: "(Static CMS fixture · Not verified)",
+          headline: "Static demo record only",
+          desc: "This CMS record is not connected to Eventbrite and cannot prove that a ticket is valid or unused. Verify the actual ticket in Eventbrite Organizer.",
           code: cmsPass.code,
           tier: cmsPass.tier,
           holder: cmsPass.holder,
-          source: "Netlify CMS Registry",
-          allowCheckIn: true,
-          detectDurationMs: resolveDurationMs(),
+          source: "Static CMS fixture",
           silentFeedback
         });
         return;
@@ -8020,16 +8042,14 @@ const APP = (() => {
 
       if (matchesPrefix || matchesEventbriteUrl || matchesBarcode || matchesJson) {
         renderScanResult({
-          status: "valid",
-          kicker: "(AFJ / Eventbrite QR format · Entry permitted)",
-          headline: "Valid Eventbrite / AFJ Format",
-          desc: "Format verified locally. Connect an Eventbrite proxy endpoint in settings for live barcode settlement.",
+          status: "invalid",
+          kicker: "(Format recognised · Not verified)",
+          headline: "Ticket not verified",
+          desc: "A QR or barcode format match does not prove that a ticket exists, is paid, has not been refunded, or has not already been used. Verify it in Eventbrite Organizer.",
           code,
           tier: inferTierFromCode(code),
-          holder: "Eventbrite Guest",
-          source: matchesEventbriteUrl ? "Eventbrite QR URL" : matchesBarcode ? "Eventbrite Barcode" : "AFJ Ticket Format",
-          allowCheckIn: true,
-          detectDurationMs: resolveDurationMs(),
+          holder: "Not retrieved",
+          source: "Local format check only",
           silentFeedback
         });
         return;

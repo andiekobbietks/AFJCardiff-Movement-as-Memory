@@ -16,6 +16,8 @@ A single-page, zero-backend event site plus an on-the-door **QR ticket scanner**
 
 Architecture decisions and the practices they replace are recorded in [`docs/adr/`](docs/adr/).
 
+The Eventbrite-connected operations design, public API capability assessment and check-in limitations are documented in [`docs/operations/eventbrite-integration.md`](docs/operations/eventbrite-integration.md).
+
 ## Hosting
 
 The `/admin/` route is an editing guide, not a live CMS login. GitHub Pages does not provide Netlify Identity or Git Gateway; do not configure a public static page with a private GitHub token. Content changes are proposed through GitHub branches and pull requests, then deployed after review.
@@ -742,3 +744,7 @@ No license file present in the repository; all rights reserved by AFJ Cardiff un
 ---
 
 _Screenshots captured from the dev build (`npm run dev`, port 3000) on 2026-11-28._
+
+## AFJ operations API architecture
+
+The end-to-end target design for the planned `api.afjcardiff.com` service, including identity, Eventbrite OAuth, QR verification, webhook processing, reconciliation, data model, security, failure handling and deployment gates, is documented in [`docs/architecture/api-afjcardiff-end-to-end.md`](docs/architecture/api-afjcardiff-end-to-end.md). The machine-readable API contract is [`docs/architecture/api-openapi.yaml`](docs/architecture/api-openapi.yaml). These are specifications, not evidence that the API hostname or backend has been deployed.
